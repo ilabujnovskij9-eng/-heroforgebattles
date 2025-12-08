@@ -1,871 +1,292 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Hero Forge — Hardcore Prototype (One File)</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>HEROFORGE BATTLES</title>
+
 <style>
-:root{
-  --bg:#05040a; --panel:#0f1116; --accent:#ffb86b; --muted:#9aa0b2; --danger:#f45b69;
-  --good:#4cd964; --glass: rgba(255,255,255,0.03);
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+body{
+  margin:0;
+  background:linear-gradient(180deg,#060014,#1a002e);
+  color:#fff;
+  font-family:'Orbitron',sans-serif;
+  overflow:hidden;
+  height:100vh;
 }
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#020205,#071024);color:#e6eef8;font-family:Inter,Arial,sans-serif;padding:14px}
-h1{font-size:18px;margin:6px 0}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.col{flex:1;min-width:320px}
-.card{background:var(--panel);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 32px rgba(0,0,0,0.6)}
-.button{background:var(--accent);border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}
-.small{font-size:13px;color:var(--muted)}
-.kv{font-size:13px;color:var(--muted)}
-.bar{height:12px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden}
-.fill{height:100%;transition:width .22s}
-.fill.hp{background:linear-gradient(90deg,#4cd964,#2ed15a)}
-.fill.en{background:linear-gradient(90deg,#ffb86b,#ffd99b)}
-.fill.exp{background:linear-gradient(90deg,#7aa2ff,#4f7cff)}
-.log{background:rgba(0,0,0,0.18);border-radius:8px;padding:8px;max-height:220px;overflow:auto;font-size:13px;color:var(--muted)}
-.smallbtn{padding:6px 8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer;color:inherit}
-.pill{background:var(--glass);padding:6px 8px;border-radius:8px;font-size:13px}
-.note{font-size:12px;color:var(--muted);margin-top:8px}
-.header-row{display:flex;justify-content:space-between;align-items:center}
-.center{text-align:center}
-.tag{padding:4px 8px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:12px}
-.league-bronze{background:#8a6b3b;color:#fff;padding:4px 8px;border-radius:8px}
-.league-silver{background:#bfc0c5;color:#111;padding:4px 8px;border-radius:8px}
-.league-gold{background:gold;color:#111;padding:4px 8px;border-radius:8px}
-.league-myth{background:#9b59b6;color:#fff;padding:4px 8px;border-radius:8px}
+#g{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+header{
+  padding:18px;
+  text-align:center;
+  background:linear-gradient(180deg,#2a0077,#110033);
+  box-shadow:0 4px 30px #ff00aa88;
+}
+#almaz{font-size:38px;color:#00ffff;text-shadow:0 0 25px #0ff;}
+#level{font-size:18px;color:#ffcc00}
+main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  overflow-y:auto;
+}
+.boss{
+  width:240px;
+  height:240px;
+  background:#220000;
+  border-radius:50%;
+  border:8px solid #ff0000;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  text-align:center;
+}
+
+.panel{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:space-around;
+  background:#000;
+  padding:10px;
+  border-top:4px solid #ff00ff;
+}
+.tab{
+  padding:12px 16px;
+  background:#330044;
+  border-radius:15px;
+  cursor:pointer;
+}
+
+/* Inventory */
+.item{
+  background:#220022;
+  padding:10px;
+  border-radius:12px;
+  margin:5px;
+  text-align:center;
+}
+.buy{
+  margin-top:6px;
+  padding:6px 12px;
+  border:none;
+  border-radius:10px;
+  background:#00ffff;
+  font-weight:900;
+  cursor:pointer;
+}
+
+/* Log */
+#log{
+  position:fixed;
+  top:10px;
+  right:10px;
+  width:300px;
+  max-height:85vh;
+  overflow-y:auto;
+  background:#000000ee;
+  padding:10px;
+  border-radius:18px;
+  border:2px solid #ff00ff;
+  display:none;
+  font-size:12px;
+}
 </style>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
+
 <body>
-<h1>⚔️ Hero Forge — Hardcore Prototype</h1>
+<div id="g">
+  <header>
+    <div style="font-size:28px;">HEROFORGE BATTLES</div>
+    <div id="almaz">0</div>
+    <div id="level">Герой сила 0 • Энергия 100/100</div>
+  </header>
 
-<div class="row">
-  <div class="col">
-    <div class="card">
-      <div class="header-row">
-        <div>
-          <div class="small">Профиль</div>
-          <div id="profileName" style="font-weight:700">—</div>
-          <div class="kv" id="ratingLine">Rating: 0 — <span id="leagueTag" class="tag"></span></div>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <div class="pill">ALMAZ: <span id="almaz">0</span></div>
-          <div class="pill">STARS: <span id="stars">0</span></div>
-        </div>
-      </div>
+  <main id="main"></main>
 
-      <hr style="border:none;height:10px"/>
-
-      <div id="selectedBlock">
-        <div class="small">Выбран герой</div>
-        <div id="selName" style="font-size:18px">—</div>
-        <div class="kv">Lv <span id="selLvl">0</span> • XP <span id="selXP">0</span>/<span id="selXPMax">0</span></div>
-        <div class="bar" style="margin-top:6px"><div id="expBar" class="fill exp" style="width:0%"></div></div>
-
-        <div style="height:8px"></div>
-        <div class="kv">HP: <span id="selHP">0</span>/<span id="selMaxHP">0</span></div>
-        <div class="bar"><div id="hpBar" class="fill hp" style="width:100%"></div></div>
-
-        <div style="height:8px"></div>
-        <div class="kv">Energy: <span id="selEN">0</span>/100</div>
-        <div class="bar"><div id="enBar" class="fill en" style="width:100%"></div></div>
-
-        <div style="height:10px"></div>
-        <div style="display:flex;gap:8px">
-          <button class="button" onclick="tap()">TAP (100 → +1 EN)</button>
-          <button class="smallbtn" onclick="exportProfile()">Export</button>
-          <button class="smallbtn" onclick="showImport()">Import Opp</button>
-        </div>
-
-        <div class="note">Энергия восстанавливается пассивно (100 = 10 часов). Шахта 12ч (demo:1м). Кулдауны PvP 10м.</div>
-      </div>
-    </div>
-
-    <div style="height:12px"></div>
-
-    <div class="card">
-      <strong>⚔️ Arena — 10 ударов / 10 блоков</strong>
-      <div style="height:8px"></div>
-      <div class="kv">PvP cooldown: <span id="pvpCooldown">0</span></div>
-      <div style="height:8px"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="button" onclick="startMatchmaking()">Quick Match (vs sim opponent)</button>
-        <button class="button" onclick="fightImported()">Fight Imported Opp</button>
-        <button class="smallbtn" onclick="openLeaderboard()">Leaderboard</button>
-      </div>
-
-      <div style="height:10px"></div>
-      <div class="small">Match log</div>
-      <div id="matchLog" class="log"></div>
-    </div>
-
-    <div style="height:12px"></div>
-
-    <div class="card">
-      <strong>⛏️ Mining & Pools</strong>
-      <div style="height:8px"></div>
-      <div class="kv">Global ALMAZ remaining: <span id="globalRemain">0</span> / <span id="globalCap">0</span></div>
-      <div style="height:8px"></div>
-      <div id="minePanel"></div>
-      <div style="height:8px"></div>
-      <div class="note">Анти-фарм: лимит на ALMAZ в сутки и cooldown на отправку героя в шахту.</div>
-    </div>
+  <div class="panel">
+    <div class="tab" onclick="showRaid()">Бой</div>
+    <div class="tab" onclick="showHeroes()">Герои</div>
+    <div class="tab" onclick="showInventory()">Инвентарь</div>
+    <div class="tab" onclick="showLog()">Лог</div>
   </div>
 
-  <div class="col">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div><strong>🧙 Heroes</strong><div class="kv">Slots: <span id="slotCount">1</span></div></div>
-        <div><button class="smallbtn" onclick="buySlot()">Buy slot (ALMAZ)</button></div>
-      </div>
-
-      <div style="height:8px"></div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <select id="heroSelect" style="flex:1" onchange="selectHero(this.value)"></select>
-        <button class="smallbtn" onclick="createHero()">Create</button>
-      </div>
-
-      <div style="height:8px"></div>
-      <div id="heroList" class="list"></div>
-
-      <div style="height:12px"></div>
-
-      <div class="small">Inventory / Market</div>
-      <div id="invList" class="list"></div>
-      <div style="height:8px"></div>
-      <div style="display:flex;gap:8px">
-        <button class="button" onclick="openInventory()">Open Inventory</button>
-        <button class="smallbtn" onclick="openMarket()">Open Market</button>
-      </div>
-    </div>
-
-    <div style="height:12px"></div>
-
-    <div class="card">
-      <strong>🔥 Raids & Events</strong>
-      <div style="height:8px"></div>
-      <div class="kv">Next boss in: <span id="bossTimer">--</span></div>
-      <div style="height:8px"></div>
-      <div style="display:flex;gap:8px">
-        <button class="button" onclick="startRaid()">Start Raid (demo)</button>
-        <button class="smallbtn" onclick="triggerWorldEvent()">World Event</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- import modal -->
-<div id="importModal" style="display:none;position:fixed;left:0;top:0;width:100%;height:100%;align-items:center;justify-content:center;background:rgba(0,0,0,0.6)">
-  <div style="background:var(--panel);padding:12px;border-radius:8px;width:90%;max-width:800px">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <strong>Import opponent</strong>
-      <button class="smallbtn" onclick="hideImport()">Close</button>
-    </div>
-    <div style="height:8px"></div>
-    <textarea id="importArea" rows="8" style="width:100%;background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.04);border-radius:6px;padding:8px"></textarea>
-    <div style="height:8px"></div>
-    <div style="display:flex;gap:8px">
-      <button class="button" onclick="doImport()">Import</button>
-      <button class="smallbtn" onclick="pasteDemo()">Paste demo</button>
-    </div>
-  </div>
+  <div id="log"></div>
 </div>
 
 <script>
-/* ===========================
-   Hardcore Prototype JS
-   =========================== */
+// FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyAFMWYm1YBn5F5mSMPk_g7eg1ehDALRVdc",
+  authDomain: "almaz-wars.firebaseapp.com",
+  databaseURL: "https://almaz-wars-default-rtdb.firebaseio.com",
+  projectId: "almaz-wars",
+  storageBucket: "almaz-wars.firebasestorage.app",
+  messagingSenderId: "908440231424",
+  appId: "1:908440231424:web:36c4bdb9806d3ba867c2e5"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+firebase.auth().signInAnonymously().then(u=>{
+  PLAYER_ID = u.user.uid;
+  load();
+});
 
-/* Player & storage keys */
-const PLAYER_ID = localStorage.getItem("hf_hard_pid") || ('ph_'+Math.random().toString(36).slice(2,9));
-localStorage.setItem("hf_hard_pid", PLAYER_ID);
-const KEY_STATE = "hf_hard_state_"+PLAYER_ID;
-const KEY_GLOBAL = "hf_hard_global_v1";
-const KEY_LEADER = "hf_hard_leaderboard";
+// STATE
+let PLAYER_ID="";
+let clicks=0;
+let boss={hp:100};
+let state={
+  name:"Игрок",
+  almaz:0,
+  power:0,
+  energy:100,
+  maxEnergy:100,
+  slots:1,
+  inventory:[],
+  lastRegen:Date.now()
+};
 
-/* Global config */
-const GLOBAL_CAP = 2100000; // demo cap; set big for production
-const DAILY_ALMAZ_LIMIT = 10; // per player per day
-const MINE_DURATION_MS = 12*60*60*1000; // 12 hours
-const MINE_DURATION_DEMO = 60*1000; // 1 minute demo
-const PVP_COOLDOWN_MS = 10*60*1000; // 10 minutes between PvP fights for player (anti-farm)
-const RAID_DEMO_DURATION = 90*1000; // demo raid 90s
-
-/* Setup global pool if missing */
-if(!localStorage.getItem(KEY_GLOBAL)){
-  const g = {cap: GLOBAL_CAP, remaining: GLOBAL_CAP, minedTotal:0, lastHalvingAt:0};
-  localStorage.setItem(KEY_GLOBAL, JSON.stringify(g));
+// LOAD / SAVE
+function load(){
+  db.ref("players/"+PLAYER_ID).once("value").then(s=>{
+    if(s.exists()) state=s.val();
+    regenEnergy();
+    updateUI();
+    showRaid();
+  });
 }
 
-function getGlobal(){ return JSON.parse(localStorage.getItem(KEY_GLOBAL)); }
-function saveGlobal(g){ localStorage.setItem(KEY_GLOBAL, JSON.stringify(g)); }
-
-/* Leaderboard store local-only (simulation) */
-function getLeaderboard(){ return JSON.parse(localStorage.getItem(KEY_LEADER) || "[]"); }
-function saveLeaderboard(lb){ localStorage.setItem(KEY_LEADER, JSON.stringify(lb)); }
-
-/* Default state */
-function makeHero(name="Герой"){
-  return {
-    id: 'h_'+Math.random().toString(36).slice(2,9),
-    name,
-    level:1,
-    xp:0,
-    xpToNext:100,
-    hp:100,
-    maxHp:100,
-    energy:100,
-    lastEnergyTs: Date.now(),
-    equip: [],
-    inMineUntil:0,
-    lastPvpAt:0,
-    alive:true
-  };
+function save(){
+  if(!PLAYER_ID) return;
+  state.lastRegen=Date.now();
+  db.ref("players/"+PLAYER_ID).set(state);
 }
 
-function defaultState(){
-  return {
-    almaz:0,
-    stars:0,
-    heroSlots:1,
-    heroes: [ makeHero("Герой 1") ],
-    inventory: [], // items
-    market: [],
-    tapCounter:0,
-    importedOpponent: null,
-    dailyAlmazClaimed: {date: todayDateString(), amount:0},
-    rating: 1000 // elo-style
-  };
-}
-function todayDateString(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
-
-/* Load state */
-let state = JSON.parse(localStorage.getItem(KEY_STATE) || "null");
-if(!state){ state = defaultState(); saveState(); }
-function saveState(){ localStorage.setItem(KEY_STATE, JSON.stringify(state)); renderAll(); }
-
-/* Utilities */
-function $(id){return document.getElementById(id);}
-function genId(prefix='i'){return prefix+'_'+Math.random().toString(36).slice(2,9);}
-function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-
-/* Energy regen: 0..100 over 10 hours */
-const ENERGY_FULL_MS = 10*3600*1000;
-function regen(h){
-  if(!h.lastEnergyTs) h.lastEnergyTs = Date.now();
-  const now = Date.now();
-  const gained = Math.floor((now - h.lastEnergyTs)/ENERGY_FULL_MS*100);
-  if(gained >= 1){
-    h.energy = clamp(h.energy + gained, 0, 100);
-    h.lastEnergyTs = now;
+// ENERGY REGEN
+function regenEnergy(){
+  let now=Date.now();
+  let passed=now - (state.lastRegen||now);
+  let regen = Math.floor(passed / (1000*60*6)); // 100 энергии за 10 часов
+  if(regen>0){
+    state.energy = Math.min(state.maxEnergy, state.energy+regen);
+    state.lastRegen = now;
   }
 }
 
-/* ===========================
-   RENDER UI
-   =========================== */
-let selectedHeroId = state.heroes[0].id;
-function renderAll(){
-  // header
-  $('profileName').innerText = "PLAYER_"+PLAYER_ID.slice(-4);
-  $('almaz').innerText = Math.floor(state.almaz);
-  $('stars').innerText = Math.floor(state.stars);
-  $('slotCount').innerText = state.heroSlots;
+// UI
+function updateUI(){
+  document.getElementById("almaz").innerText=state.almaz+" 💎";
+  document.getElementById("level").innerText=
+   `Сила ${state.power} • Энергия ${state.energy}/${state.maxEnergy}`;
+}
 
-  // global
-  const g = getGlobal();
-  $('globalRemain').innerText = g.remaining;
-  $('globalCap').innerText = g.cap;
+// LOG
+function log(t){
+  const l=document.getElementById("log");
+  l.style.display="block";
+  l.innerHTML=`<div>⚔ ${t}</div>`+l.innerHTML;
+}
 
-  // ensure heroes exist
-  if(!state.heroes || state.heroes.length===0){ state.heroes=[makeHero("Герой 1")]; saveState(); }
+// SCREENS
+const main=document.getElementById("main");
 
-  // regen heroes
-  state.heroes.forEach(h => regen(h));
+function showRaid(){
+  main.innerHTML=`
+    <div class="boss" onclick="tapBoss()">Дуэль</div>
+    <div>HP босса: ${boss.hp}</div>
+    <div>Клики: ${clicks}/100</div>
+  `;
+}
 
-  // selected hero
-  let sel = state.heroes.find(h=>h.id===selectedHeroId) || state.heroes[0];
-  $('selName').innerText = sel.name;
-  $('selLvl').innerText = sel.level;
-  $('selXP').innerText = sel.xp;
-  $('selXPMax').innerText = sel.xpToNext;
-  $('expBar').style.width = Math.floor(sel.xp/sel.xpToNext*100) + "%";
-  $('selHP').innerText = Math.floor(sel.hp);
-  $('selMaxHP').innerText = sel.maxHp;
-  $('hpBar').style.width = Math.floor(sel.hp/sel.maxHp*100) + "%";
-  $('selEN').innerText = Math.floor(sel.energy);
-  $('enBar').style.width = Math.floor(sel.energy) + "%";
+function showHeroes(){
+  let price=[0,5,150,300,9999];
+  let html=`<h3>Слоты героев: ${state.slots}/5</h3>`;
+  if(state.slots<5){
+    html+=`<button class="buy" onclick="buySlot()">Купить слот (${price[state.slots]} 💎)</button>`;
+  }
+  main.innerHTML=html;
+}
 
-  // rating & league tag
-  $('ratingLine').innerText = "Rating: " + Math.floor(state.rating);
-  const league = leagueForRating(state.rating);
-  const tag = $('leagueTag');
-  tag.innerText = league.name;
-  tag.className = league.class;
+function showInventory(){
+  const items=["Меч","Топор","Лук","Копьё","Боевой посох","Зелье HP","Зелье MP"];
+  let html="<h3>Инвентарь</h3>";
+  state.inventory.forEach(i=>html+=`<div class="item">⚔ ${i}</div>`);
+  html+=`<button class="buy" onclick="findLoot()">Найти лут</button>`;
+  main.innerHTML=html;
+}
 
-  // hero select and list
-  const selEl = $('heroSelect'); selEl.innerHTML = '';
-  state.heroes.forEach(h => {
-    const opt = document.createElement('option'); opt.value = h.id;
-    opt.innerText = `${h.name} L${h.level} ${h.inMineUntil && h.inMineUntil>Date.now() ? "(mining)" : ""}`;
-    selEl.appendChild(opt);
-  });
-  selEl.value = selectedHeroId;
+function showLog(){
+  document.getElementById("log").style.display="block";
+}
 
-  const list = $('heroList'); list.innerHTML = '';
-  state.heroes.forEach((h, idx) => {
-    const div = document.createElement('div');
-    div.style.display='flex'; div.style.justifyContent='space-between'; div.style.padding='6px 4px';
-    let right = '';
-    if(h.inMineUntil && h.inMineUntil > Date.now()){
-      right += `<span class="kv">mining ${formatMs(h.inMineUntil-Date.now())}</span> <button class="smallbtn" onclick="claimMine('${h.id}')">Claim</button>`;
-    } else if(h.inMineUntil && h.inMineUntil <= Date.now()){
-      right += `<button class="button" onclick="claimMine('${h.id}')">Claim ready</button>`;
-    } else {
-      right += `<button class="smallbtn" onclick="sendToMine('${h.id}')">Send 12h</button>`;
-      right += ` <button class="smallbtn" onclick="sendToMine('${h.id}', true)">Demo 1m</button>`;
-    }
-    right += ` <button class="smallbtn" onclick="renameHero(${idx})">Rename</button>`;
-    div.innerHTML = `<div>${h.name} L${h.level} ${h.alive? '':'(dead)'}</div><div>${right}</div>`;
-    list.appendChild(div);
-  });
-
-  // inventory
-  const inv = $('invList'); inv.innerHTML = '';
-  if(state.inventory.length===0) inv.innerHTML = '<div class="kv">Inventory empty</div>';
-  else state.inventory.forEach((it, i) => {
-    const d = document.createElement('div');
-    d.style.display='flex'; d.style.justifyContent='space-between'; d.style.padding='6px 4px';
-    d.innerHTML = `<div>${it.name} (+${it.power}) [${it.rarity}]</div><div><button class="smallbtn" onclick="equipItem(${i})">Equip</button> <button class="smallbtn" onclick="sellItemFromInv(${i})">Sell</button></div>`;
-    inv.appendChild(d);
-  });
-
-  // mine panel for selected hero
-  const mp = $('minePanel'); mp.innerHTML = '';
-  if(sel.inMineUntil && sel.inMineUntil > Date.now()){
-    mp.innerHTML = `<div class="kv">Selected hero mining: ${formatMs(sel.inMineUntil-Date.now())}</div>
-      <div style="margin-top:8px"><button class="button" onclick="claimMine('${sel.id}')">Claim</button> <button class="smallbtn" onclick="cancelMine('${sel.id}')">Cancel</button></div>`;
-  } else if(sel.inMineUntil && sel.inMineUntil <= Date.now()){
-    mp.innerHTML = `<div class="kv">Selected hero ready to claim</div><div style="margin-top:8px"><button class="button" onclick="claimMine('${sel.id}')">Claim reward</button></div>`;
-  } else {
-    mp.innerHTML = `<div class="kv">Send selected hero to mine (12h) — limited ALMAZ</div><div style="margin-top:8px"><button class="button" onclick="sendToMine('${sel.id}')">Send 12h</button> <button class="smallbtn" onclick="sendToMine('${sel.id}', true)">Demo 1m</button></div>`;
+// MECHANICS
+function tapBoss(){
+  clicks++;
+  if(clicks>=100){
+    state.power++;
+    clicks=0;
+    log("+1 сила героя");
   }
 
-  // update PvP cooldown display
-  const now = Date.now();
-  const cooldownLeft = Math.max(0, (sel.lastPvpAt + PVP_COOLDOWN_MS) - now);
-  $('pvpCooldown').innerText = formatMs(cooldownLeft);
+  if(state.energy<10){ log("Нет энергии"); return;}
 
-  // boss timer placeholder
-  if(window._bossEnd && window._bossEnd > Date.now()){
-    $('bossTimer').innerText = formatMs(window._bossEnd - Date.now());
-  } else {
-    $('bossTimer').innerText = '--';
+  boss.hp-=5+state.power;
+  state.energy-=10;
+
+  if(boss.hp<=0){
+    state.almaz++;
+    log("Победа! +1 💎");
+    boss.hp=100;
   }
+  updateUI();
+  showRaid();
+  save();
 }
 
-/* league for rating */
-function leagueForRating(r){
-  if(r < 1200) return {name:'Bronze', class:'league-bronze'};
-  if(r < 1600) return {name:'Silver', class:'league-silver'};
-  if(r < 2000) return {name:'Gold', class:'league-gold'};
-  return {name:'Myth', class:'league-myth'};
-}
-
-/* format ms */
-function formatMs(ms){
-  if(ms<=0) return '0s';
-  const s = Math.floor(ms/1000);
-  if(s<60) return s+'s';
-  const m = Math.floor(s/60);
-  if(m<60) return m+'m';
-  const h = Math.floor(m/60);
-  return h+'h '+(m%60)+'m';
-}
-
-/* ===========================
-   Hero / Inventory actions
-   =========================== */
-function selectHero(id){
-  selectedHeroId = id;
-  renderAll();
-}
-function createHero(){
-  if(state.heroes.length >= state.heroSlots) return alert('No free slots. Buy slot.');
-  const name = prompt('Name of hero', 'NewHero');
-  if(!name) return;
-  const h = makeHero(name);
-  state.heroes.push(h);
-  saveState();
-}
-function renameHero(idx){
-  const v = prompt('New name', state.heroes[idx].name);
-  if(!v) return;
-  state.heroes[idx].name = v;
-  saveState();
-}
 function buySlot(){
-  const price = [0,5,150,300,1000][state.heroSlots] || 1000;
-  if(state.almaz < price) return alert('Need '+price+' ALMAZ');
-  if(!confirm('Buy slot for '+price+' ALMAZ?')) return;
-  state.almaz -= price;
-  state.heroSlots++;
-  saveState();
+  let costs=[0,5,150,300,9999];
+  let cost=costs[state.slots];
+  if(state.almaz<cost){ log("Не хватает алмазов"); return;}
+  state.almaz-=cost;
+  state.slots++;
+  log("Открыт слот героя");
+  save();
+  updateUI();
+  showHeroes();
 }
 
-/* equip/sell */
-function equipItem(i){
-  const it = state.inventory[i];
-  const sel = state.heroes.find(h=>h.id===selectedHeroId) || state.heroes[0];
-  sel.equip.push(it);
-  state.inventory.splice(i,1);
-  saveState();
-  alert('Equipped '+it.name);
-}
-function sellItemFromInv(i){
-  const it = state.inventory[i];
-  const price = Math.max(1, Math.floor(it.power*2 + (it.rarity==='epic'?20:0)));
-  if(!confirm('Sell '+it.name+' for '+price+' STARS?')) return;
-  state.stars += price;
-  state.inventory.splice(i,1);
-  saveState();
+function findLoot(){
+  const loot=["Меч","Топор","Лук","Копьё","Боевой посох","Зелье HP","Зелье MP"];
+  let item=loot[Math.floor(Math.random()*loot.length)];
+  state.inventory.push(item);
+  log(`Лут найден: ${item}`);
+  save();
+  showInventory();
 }
 
-/* ===========================
-   Tap (100 -> +1 energy)
-   =========================== */
-function tap(){
-  state.tapCounter = (state.tapCounter||0) + 1;
-  if(state.tapCounter >= 100){
-    const sel = state.heroes.find(h=>h.id===selectedHeroId) || state.heroes[0];
-    sel.energy = clamp(sel.energy + 1, 0, 100);
-    sel.lastEnergyTs = Date.now();
-    state.tapCounter = 0;
-    saveState();
-    alert('Energy +1 for hero');
-  } else {
-    saveState();
-  }
-}
-
-/* ===========================
-   Mining logic (global pool, anti-farm)
-   =========================== */
-function sendToMine(heroId, demo=false){
-  const h = state.heroes.find(x=>x.id===heroId);
-  if(!h) return alert('Hero not found');
-  if(h.inMineUntil && h.inMineUntil > Date.now()) return alert('Already mining');
-  // anti-farm: check daily claimed
-  const today = todayDateString();
-  if(state.dailyAlmazClaimed.date !== today){ state.dailyAlmazClaimed.date = today; state.dailyAlmazClaimed.amount = 0; }
-  // also ensure global remains
-  const g = getGlobal();
-  if(g.remaining <= 0) return alert('Global ALMAZ exhausted');
-  const dur = demo ? MINE_DURATION_DEMO : MINE_DURATION_MS;
-  h.inMineUntil = Date.now() + dur;
-  // energy cost
-  h.energy = Math.max(0, h.energy - 10);
-  saveState();
-  logMatch('Hero '+h.name+' sent to mine ('+(demo?'demo 1m':'12h')+')');
-}
-
-function cancelMine(heroId){
-  const h = state.heroes.find(x=>x.id===heroId);
-  if(!h) return alert('Hero not found');
-  if(!h.inMineUntil || h.inMineUntil <= Date.now()) return alert('Not mining or ready');
-  if(!confirm('Cancel mission? You lose chance to get ALMAZ.')) return;
-  h.inMineUntil = 0;
-  saveState();
-  alert('Canceled');
-}
-
-function claimMine(heroId){
-  const h = state.heroes.find(x=>x.id===heroId);
-  if(!h) return alert('Hero not found');
-  if(!h.inMineUntil) return alert('Not mining');
-  if(h.inMineUntil > Date.now()) return alert('Not ready yet');
-
-  // daily limit
-  const today = todayDateString();
-  if(state.dailyAlmazClaimed.date !== today){ state.dailyAlmazClaimed.date = today; state.dailyAlmazClaimed.amount = 0; }
-  if(state.dailyAlmazClaimed.amount >= DAILY_ALMAZ_LIMIT) return alert('Daily ALMAZ limit reached');
-
-  // compute yield
-  const base = 3 + Math.floor(h.level * 0.5);
-  const bonus = Math.random() < 0.06 ? (4 + Math.floor(Math.random()*6)) : 0;
-  const requested = base + bonus;
-  const g = getGlobal();
-  const granted = Math.min(requested, g.remaining, DAILY_ALMAZ_LIMIT - state.dailyAlmazClaimed.amount);
-  g.remaining -= granted; g.minedTotal += granted;
-  saveGlobal(g);
-
-  state.almaz += granted;
-  state.dailyAlmazClaimed.amount += granted;
-  h.inMineUntil = 0;
-  saveState();
-  logMatch('Hero '+h.name+' returned from mine: +'+granted+' ALMAZ');
-}
-
-/* ===========================
-   PvP — 10 hits / 10 blocks micro-mechanics
-   - player and opponent have 10 action points each: AttackPoints and BlockPoints
-   - each round: player chooses attack/block (simulated for AI)
-   - damage depends on attack stat (hero level + equip), random variance
-   - matchmaking uses rating and league
-   - rating update (ELO-like simplified)
-   =========================== */
-
-function startMatchmaking(){
-  // build opponent based on rating
-  const opp = generateOpponentForRating(state.rating);
-  runDuel(opp, false);
-}
-
-function fightImported(){
-  if(!state.importedOpponent) return alert('No imported opponent');
-  const opp = state.importedOpponent;
-  runDuel(opp, true);
-}
-
-/* helper: generate opponent from rating */
-function generateOpponentForRating(rating){
-  const lvl = Math.max(1, Math.round((rating-800)/200)+1);
-  const power = Math.max(10, Math.round(rating/200));
-  const hp = 80 + lvl*10 + Math.floor(Math.random()*40);
-  const opp = {
-    id: 'npc_'+Math.random().toString(36).slice(2,8),
-    name: ['Shadow','Iron','Abyss','Storm','Void'][Math.floor(Math.random()*5)] + ' Beast',
-    heroes: [{level: lvl, hp}],
-    inventory: [ {name:'Claw', power: Math.floor(power/2)+1, rarity:'common'} ],
-    rating: Math.max(800, rating + (Math.random()*200-100))
-  };
-  return opp;
-}
-
-/* core duel: take opponent object (imported or generated)
-   if isImported true, opp structure expected like export snapshot
-*/
-function runDuel(oppSnapshot, isImported){
-  const player = state.heroes.find(h=>h.id===selectedHeroId) || state.heroes[0];
-  regen(player);
-  if(player.energy < 10) return alert('Need 10 energy to PvP');
-  // PvP cooldown
-  const now = Date.now();
-  if(player.lastPvpAt && now < player.lastPvpAt + PVP_COOLDOWN_MS) return alert('PvP cooldown active for selected hero');
-  player.lastPvpAt = now;
-  player.energy -= 10;
-
-  // Build opponent stats
-  const oppHero = (oppSnapshot.heroes && oppSnapshot.heroes[0]) || {level:1,hp:80};
-  const opp = {
-    name: oppSnapshot.name || 'AI Opp',
-    hp: oppHero.hp || 80,
-    maxHp: oppHero.maxHp || (oppHero.hp || 80),
-    level: oppHero.level || 1,
-    inventory: oppSnapshot.inventory || []
-  };
-
-  // micro-state
-  let playerAP = 10, playerBP = 10; // attack/blocks available
-  let oppAP = 10, oppBP = 10;
-  let playerHP = player.hp;
-  let oppHP = opp.hp;
-  const log = [];
-  log.push('Duel started vs '+opp.name+' (L'+opp.level+')');
-
-  // compute base attack power
-  const playerAttackBase = player.level*3 + (player.equip? player.equip.reduce((s,it)=>s + (it.power||0),0):0);
-  const oppAttackBase = (opp.level||1)*3 + (opp.inventory? opp.inventory.reduce((s,it)=>s + (it.power||0),0):0);
-
-  // 10 micro-rounds max or until one dies
-  for(let round=1; round<=10; round++){
-    if(playerHP <= 0 || oppHP <= 0) break;
-    // Player action: choose attack if AP>0 else block if BP>0 else pass
-    const playerAction = playerAP>0 ? 'attack' : (playerBP>0 ? 'block' : 'pass');
-    // Opp action simulated: choose attack if oppAP > oppBP? random
-    const oppAction = (oppAP > oppBP) ? (Math.random()<0.7 ? 'attack' : 'block') : (oppBP>0 ? 'block' : 'attack');
-
-    // resolve actions simultaneously
-    let pDmg = 0, oDmg = 0;
-    if(playerAction === 'attack' && playerAP>0){
-      // compute damage
-      pDmg = Math.floor(playerAttackBase + Math.random()*8);
-      // critical
-      if(Math.random() < 0.12) { pDmg = Math.floor(pDmg * 1.8); log.push('Round '+round+': Player CRIT!'); }
-      playerAP--;
-    }
-    if(oppAction === 'attack' && oppAP>0){
-      oDmg = Math.floor(oppAttackBase + Math.random()*8);
-      if(Math.random() < 0.10){ oDmg = Math.floor(oDmg * 1.6); log.push('Round '+round+': Opp CRIT!'); }
-      oppAP--;
-    }
-
-    // blocking reduces damage
-    if(playerAction === 'block' && playerBP>0){
-      // reduce incoming damage
-      oDmg = Math.floor(oDmg * 0.35);
-      playerBP--;
-      log.push('Round '+round+': Player blocked (-65%)');
-    }
-    if(oppAction === 'block' && oppBP>0){
-      pDmg = Math.floor(pDmg * 0.35);
-      oppBP--;
-      log.push('Round '+round+': Opp blocked (-65%)');
-    }
-
-    // apply
-    if(pDmg > 0){ oppHP -= pDmg; log.push('Round '+round+': You hit for '+pDmg); }
-    if(oDmg > 0){ playerHP -= oDmg; log.push('Round '+round+': You took '+oDmg); }
-
-    // end check
-    if(playerHP <= 0 || oppHP <= 0) break;
-  }
-
-  // outcome
-  const playerAlive = playerHP > 0;
-  const oppAlive = oppHP > 0;
-  if(playerAlive && !oppAlive){
-    // win
-    handleWin(player, oppSnapshot, log);
-  } else if(!playerAlive && oppAlive){
-    handleLoss(player, oppSnapshot, log);
-  } else {
-    // tie decided by remaining HP
-    if(playerHP >= oppHP){
-      handleWin(player, oppSnapshot, log);
-    } else {
-      handleLoss(player, oppSnapshot, log);
-    }
-  }
-
-  // update player hp (persistent)
-  player.hp = Math.max(1, Math.floor(playerHP)); // leave at least 1
-  player.lastPvpAt = Date.now();
-  saveState();
-
-  // print log
-  log.forEach(l=>logMatch(l));
-}
-
-/* win/loss handlers */
-function handleWin(player, oppSnapshot, log){
-  // stars reward
-  const stars = Math.floor(8 + Math.random()*22);
-  state.stars += stars;
-  log.push('Victory! +'+stars+' STARS');
-
-  // ALMAZ chance rare or guaranteed if imported? small
-  const global = getGlobal();
-  let almazGain = 0;
-  if(Math.random() < 0.12 && global.remaining > 0){
-    almazGain = Math.min(1, global.remaining);
-    global.remaining -= almazGain; global.minedTotal += almazGain; saveGlobal(global);
-    state.almaz += almazGain;
-    log.push('ALMAZ +'+almazGain);
-  }
-
-  // steal loot chance
-  if(oppSnapshot.inventory && oppSnapshot.inventory.length && Math.random() < 0.28){
-    const stolen = oppSnapshot.inventory[Math.floor(Math.random()*oppSnapshot.inventory.length)];
-    const item = {...stolen, id: genId('it')};
-    state.inventory.push(item);
-    log.push('Stole item: '+item.name);
-  }
-
-  // rating update (simplified ELO)
-  const gain = Math.max(5, Math.round(30 * Math.random()));
-  state.rating += gain;
-  log.push('Rating +'+gain);
-
-  // xp and level
-  player.xp += 20 + Math.floor(Math.random()*40);
-  if(player.xp >= player.xpToNext){ player.level++; player.xp = player.xp - player.xpToNext; player.xpToNext = Math.floor(player.xpToNext*1.3); log.push(player.name+' leveled up!'); }
-}
-
-function handleLoss(player, oppSnapshot, log){
-  // possible loss: drop item
-  if(state.inventory.length && Math.random() < 0.5){
-    const idx = Math.floor(Math.random()*state.inventory.length);
-    const lost = state.inventory.splice(idx,1)[0];
-    log.push('Defeat — lost item: '+lost.name);
-  } else {
-    log.push('Defeat — no item lost');
-  }
-  // rating penalty
-  const lostPoints = Math.max(3, Math.round(20 * Math.random()));
-  state.rating = Math.max(700, state.rating - lostPoints);
-  log.push('Rating -'+lostPoints);
-  // small XP gain for learning
-  const player = state.heroes.find(h=>h.id===selectedHeroId);
-  if(player){ player.xp += 8 + Math.floor(Math.random()*10); }
-}
-
-/* log helper */
-function logMatch(text){
-  const box = $('matchLog');
-  box.innerHTML = `<div>• [${new Date().toLocaleTimeString()}] ${text}</div>` + box.innerHTML;
-}
-
-/* ===========================
-   Loot, Market, Inventory helpers
-   =========================== */
-function genLoot(){
-  const pool = [
-    {name:'Rusty Sword', power:3, rarity:'common'},
-    {name:'Sturdy Shield', power:4, rarity:'common'},
-    {name:'War Axe', power:6, rarity:'rare'},
-    {name:'Mythic Fang', power:10, rarity:'epic'}
-  ];
-  return {...pool[Math.floor(Math.random()*pool.length)], id: genId('it')};
-}
-
-/* market / inventory operations simplified (open in alerts) */
-function openInventory(){
-  if(state.inventory.length===0) return alert('Inventory empty');
-  const list = state.inventory.map((i,idx)=>`${idx+1}. ${i.name} (+${i.power}) [${i.rarity}]`).join('\n');
-  alert('Inventory:\n'+list);
-}
-function openMarket(){
-  if(state.market.length===0) return alert('Market empty');
-  const list = state.market.map((m,i)=>`${i+1}. ${m.name} — ${m.price} STARS`).join('\n');
-  alert('Market:\n'+list);
-}
-
-/* ===========================
-   Import / Export opponents
-   =========================== */
-function exportProfile(){
-  const snap = {
-    name: 'P_'+PLAYER_ID.slice(-4),
-    heroes: state.heroes.map(h=>({id:h.id,name:h.name,level:h.level,hp:h.hp})),
-    inventory: state.inventory.map(it=>({name:it.name,power:it.power,rarity:it.rarity}))
-  };
-  const code = btoa(unescape(encodeURIComponent(JSON.stringify(snap))));
-  prompt('Send this code to friend:', code);
-}
-function showImport(){ $('importModal').style.display='flex'; $('importArea').value=''; $('importArea').focus(); }
-function hideImport(){ $('importModal').style.display='none'; }
-function doImport(){
-  const code = $('importArea').value.trim();
-  if(!code) return alert('Paste code');
-  try{
-    const obj = JSON.parse(decodeURIComponent(escape(atob(code))));
-    state.importedOpponent = obj;
-    saveState();
-    hideImport();
-    alert('Imported opponent: '+obj.name);
-  } catch(e){
-    alert('Invalid code');
-  }
-}
-function pasteDemo(){
-  const demo = {name:'DemoOpp', heroes:[{id:'dh1',name:'DemoHero',level:4,hp:120}], inventory:[{name:'Demo Sword',power:6,rarity:'rare'}]};
-  $('importArea').value = btoa(unescape(encodeURIComponent(JSON.stringify(demo))));
-}
-
-/* ===========================
-   Raids & World events (demo)
-   =========================== */
-function startRaid(){
-  // demo raid: spawn boss and allow players to 'participate' once
-  const boss = {
-    id: 'boss_'+Math.random().toString(36).slice(2,6),
-    name: 'Ancient Colossus',
-    hp: 2000,
-    rewardAlmaz: 50
-  };
-  window._boss = boss;
-  window._bossEnd = Date.now() + RAID_DEMO_DURATION;
-  logMatch('Raid started: '+boss.name+' (demo)');
-  // schedule end
-  setTimeout(()=>{ concludeRaid(); }, RAID_DEMO_DURATION + 500);
-  renderAll();
-}
-
-function concludeRaid(){
-  if(!window._boss) return;
-  // simplistic: random success
-  const success = Math.random() < 0.6;
-  if(success){
-    const g = getGlobal();
-    const grant = Math.min(g.remaining, window._boss.rewardAlmaz);
-    g.remaining -= grant; g.minedTotal += grant; saveGlobal(g);
-    state.almaz += grant;
-    logMatch('Raid success! +'+grant+' ALMAZ distributed to you');
-  } else {
-    logMatch('Raid failed, no ALMAZ gained');
-  }
-  window._boss = null; window._bossEnd = null;
-  saveState();
-}
-
-/* world event */
-function triggerWorldEvent(){
-  // random global event: halving or bonus or sink
-  const g = getGlobal();
-  const r = Math.random();
-  if(r < 0.33){
-    // small halving simulation: reduce future remaining slightly
-    const cut = Math.floor(g.cap * 0.01);
-    g.cap = Math.max(g.cap - cut, 0);
-    g.remaining = Math.min(g.remaining, g.cap);
-    saveGlobal(g);
-    logMatch('World event: supply reduction (-1% cap)!');
-  } else if(r < 0.66){
-    // bonus to everyone: small almaz airdrop (demo: give player)
-    const bonus = Math.min(2, g.remaining);
-    g.remaining -= bonus; g.minedTotal += bonus; saveGlobal(g);
-    state.almaz += bonus;
-    logMatch('World event: you got +' + bonus + ' ALMAZ airdrop (demo)');
-    saveState();
-  } else {
-    // sink: small burn
-    const burn = Math.min(5, g.remaining);
-    g.remaining -= burn; g.minedTotal += burn;
-    saveGlobal(g);
-    logMatch('World event: global burn (-'+burn+' ALMAZ)!');
-  }
-  renderAll();
-}
-
-/* ===========================
-   Helper: importable opponent fight
-   =========================== */
-function generateImportedSnapshot(){
-  if(!state.importedOpponent) return null;
-  return state.importedOpponent;
-}
-
-/* ===========================
-   simple leaderboard (local)
-   =========================== */
-function openLeaderboard(){
-  const lb = getLeaderboard();
-  lb.push({player: PLAYER_ID.slice(-4), rating: Math.floor(state.rating)});
-  lb.sort((a,b)=>b.rating - a.rating);
-  saveLeaderboard(lb.slice(0,50));
-  alert('Leaderboard (top entries):\n' + lb.slice(0,10).map((x,i)=>`${i+1}. ${x.player} — ${x.rating}`).join('\n'));
-}
-
-/* ===========================
-   Startup & ticks
-   =========================== */
-function tickLoop(){
-  // regen heroes and show ready mining as is
-  state.heroes.forEach(h => regen(h));
-  // reset daily counter if day changed
-  const today = todayDateString();
-  if(state.dailyAlmazClaimed.date !== today){ state.dailyAlmazClaimed = {date: today, amount:0}; saveState(); }
-  renderAll();
-  setTimeout(tickLoop, 2000);
-}
-tickLoop();
-
-/* ===========================
-   Utils & debug
-   =========================== */
-console.log('Hardcore prototype ready. PLAYER_ID=', PLAYER_ID);
-renderAll();
+// AUTOSAVE
+setInterval(()=>{
+  regenEnergy();
+  updateUI();
+  save();
+},10000);
 </script>
 </body>
 </html>
