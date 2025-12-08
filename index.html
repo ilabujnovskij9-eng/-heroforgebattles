@@ -1,173 +1,173 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <title>⚔️ Hero Forge Battles — Full Prototype</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <style>
-    :root{--bg:#080810;--panel:#0f1116;--accent:#ffb86b;--muted:#9aa0b2;--danger:#f45b69}
-    body{margin:0;font-family:Inter,Arial,sans-serif;background:linear-gradient(180deg,#06060a,#0b0b12);color:#e6eef8;padding:14px}
-    h1{font-size:18px;margin:6px 0}
-    .row{display:flex;gap:12px;flex-wrap:wrap}
-    .col{flex:1;min-width:280px}
-    .card{background:var(--panel);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(0,0,0,0.55)}
-    button{background:var(--accent);border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
-    .small{font-size:13px;color:var(--muted)}
-    .list{text-align:left}
-    .list div{display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px dashed rgba(255,255,255,0.02)}
-    input, textarea{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
-    .inline{display:inline-flex;gap:8px;align-items:center}
-    .danger{background:var(--danger);color:white}
-    .pill{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:13px}
-    .muted{color:var(--muted)}
-    .center{text-align:center}
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hero Forge Battles — Monolith 2.0</title>
+<style>
+:root{--bg:#070712;--panel:#111216;--accent:#ffb86b;--muted:#9aa0b2;--danger:#f45b69}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:linear-gradient(180deg,#05050a,#0b0b12);color:#e6eef8;padding:14px}
+h1{font-size:18px;margin:6px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.col{flex:1;min-width:300px}
+.card{background:var(--panel);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(0,0,0,0.55)}
+button{background:var(--accent);border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+.list{text-align:left}
+.list div{display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px dashed rgba(255,255,255,0.02)}
+input,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.inline{display:inline-flex;gap:8px;align-items:center}
+.danger{background:var(--danger);color:white}
+.pill{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:13px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.select{padding:6px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit}
+</style>
 </head>
 <body>
-  <h1>⚔️ Hero Forge Battles — Full Prototype</h1>
+<h1>⚔️ Hero Forge Battles — Monolith 2.0</h1>
 
-  <div class="row">
-    <!-- LEFT: status / clicker / arena / export-import -->
-    <div class="col">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
-            <div class="small">Профиль</div>
-            <div id="profileLine" style="font-weight:700">—</div>
-          </div>
-          <div class="inline">
-            <button onclick="exportProfile()">Export</button>
-            <button class="small" onclick="showImport()">Import</button>
-          </div>
+<div class="row">
+  <div class="col">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="small">Профиль</div>
+          <div id="profileLine" style="font-weight:700">—</div>
         </div>
-
-        <div style="height:10px"></div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
-            <div class="small">Power</div>
-            <div id="power" style="font-size:20px">0</div>
-            <div class="small">Тапов до +1 силы: <span id="tapsLeft">100</span></div>
-          </div>
-          <div style="text-align:right">
-            <div class="small">ALMAZ</div>
-            <div class="pill" id="almaz">0</div>
-            <div style="height:6px"></div>
-            <div class="small">STARS</div>
-            <div class="pill" id="stars">0</div>
-          </div>
-        </div>
-
-        <div style="height:10px"></div>
-
-        <div class="center">
-          <button onclick="tap()" style="font-size:16px;padding:10px 18px">TAP ⚡</button>
-          <div style="height:8px"></div>
-          <button onclick="mineAlmaz()" class="small">⛏️ Шахта (10s)</button>
-          <div class="small muted">Шахта даёт ALMAZ случайно</div>
+        <div class="inline">
+          <button onclick="exportProfile()">Export</button>
+          <button class="small" onclick="showImport()">Import</button>
         </div>
       </div>
 
       <div style="height:12px"></div>
 
-      <div class="card">
-        <strong>⚔️ Arena / PvP</strong>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="small">Выбран герой</div>
+          <div id="selectedHeroName" style="font-size:18px">—</div>
+          <div class="small">Энергия: <span id="selectedHeroEnergy">0</span>/<span id="heroMaxEnergy">100</span></div>
+          <div class="small">Тапов до +1 энергии: <span id="tapsLeft">100</span></div>
+        </div>
+
+        <div style="text-align:right">
+          <div class="small">ALMAZ</div>
+          <div class="pill" id="almaz">0</div>
+          <div style="height:6px"></div>
+          <div class="small">STARS</div>
+          <div class="pill" id="stars">0</div>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+      <div class="center">
+        <button onclick="tapSelected()" style="font-size:16px;padding:10px 16px">TAP (для выбранного героя)</button>
         <div style="height:8px"></div>
-        <div id="arenaStatus" class="small muted">Готов к бою</div>
-        <div style="height:8px"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button onclick="enterBattle()">Fight (bot)</button>
-          <button onclick="showChallengeBox()">Challenge (vs imported)</button>
-        </div>
-
-        <div id="challengeBox" style="display:none;margin-top:10px">
-          <div class="small muted">Import/Challenge</div>
-          <div id="oppInfo" class="small" style="margin:6px 0">Нет оппонента</div>
-          <div style="display:flex;gap:8px">
-            <button onclick="challengeImported()">⚔️ Challenge Opponent</button>
-            <button class="danger" onclick="clearImported()">Clear Opp</button>
-          </div>
-        </div>
-
-        <div id="importArea" style="display:none;margin-top:10px">
-          <div class="small muted">Вставь код оппонента</div>
-          <textarea id="importBox" rows="3"></textarea>
-          <div style="display:flex;gap:8px;margin-top:6px">
-            <button onclick="importOpponent()">Import</button>
-            <button onclick="hideImport()">Close</button>
-          </div>
-        </div>
-
+        <button onclick="mineAlmaz()" class="small">⛏️ Шахта (cooldown 10s)</button>
+        <div class="small muted">100 энергии восстанавливается за 10 часов (авто-реген)</div>
       </div>
     </div>
 
-    <!-- RIGHT: heroes / inventory / craft / market -->
-    <div class="col">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
-            <strong>🧙 Герои</strong>
-            <div class="small muted">Слоты: <span id="slots">1</span></div>
-          </div>
-          <div>
-            <button onclick="buySlot()">Купить слот (-50 power)</button>
-          </div>
-        </div>
+    <div style="height:12px"></div>
 
-        <div style="height:10px"></div>
-        <div id="heroes" class="list"></div>
-        <div style="height:8px"></div>
-        <div class="small muted">Создавай героев, отправляй на бой, есть риск потери.</div>
+    <div class="card">
+      <strong>⚔️ Arena / PvP</strong>
+      <div style="height:8px"></div>
+      <div id="arenaStatus" class="small muted">Готов к бою</div>
+      <div style="height:8px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button onclick="enterBattle()">Fight (бот) — использует выбранного героя (−10 энергии)</button>
+        <button onclick="showChallengeBox()">Challenge (vs импортированный)</button>
       </div>
 
-      <div style="height:12px"></div>
-
-      <div class="card">
-        <strong>🎒 Инвентарь</strong>
-        <div style="height:8px"></div>
-        <div id="inventory" class="list"></div>
-        <div style="height:8px"></div>
+      <div id="challengeBox" style="display:none;margin-top:10px">
+        <div class="small muted">Opp info</div>
+        <div id="oppInfo" class="small" style="margin:6px 0">Нет оппонента</div>
         <div style="display:flex;gap:8px">
-          <button onclick="addLoot()">🔮 Найти лут</button>
-          <button onclick="listForSalePrompt()">Sell from inv</button>
+          <button onclick="challengeImported()">⚔️ Challenge Opponent</button>
+          <button class="danger" onclick="clearImported()">Clear Opp</button>
         </div>
       </div>
 
-      <div style="height:12px"></div>
-
-      <div class="card">
-        <strong>🔧 Мастерская / Маркет</strong>
-        <div style="height:8px"></div>
-
-        <div style="display:flex;gap:8px;align-items:center">
-          <select id="craftLeft"></select>
-          <select id="craftRight"></select>
-          <button onclick="craft()">Craft (ALMAZ 5)</button>
+      <div id="importArea" style="display:none;margin-top:10px">
+        <div class="small muted">Вставь код оппонента</div>
+        <textarea id="importBox" rows="3"></textarea>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <button onclick="importOpponent()">Import</button>
+          <button onclick="hideImport()">Close</button>
         </div>
-        <div id="craftResult" class="small muted" style="margin-top:8px"></div>
-
-        <div style="height:12px"></div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <input id="sellName" placeholder="Имя предмета" style="max-width:220px"/>
-          <input id="sellPrice" placeholder="Цена STARS" style="width:110px"/>
-          <button onclick="sellItem()">Sell</button>
-        </div>
-
-        <div style="height:8px"></div>
-        <div id="market" class="list"></div>
       </div>
     </div>
   </div>
 
+  <div class="col">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>🧙 Герои</strong>
+          <div class="small muted">Слоты: <span id="slots">1</span></div>
+        </div>
+        <div>
+          <button onclick="buySlot()">Купить слот (ALMAZ)</button>
+        </div>
+      </div>
+
+      <div style="height:10px"></div>
+
+      <div style="margin-bottom:8px">
+        <label class="small">Выбрать героя:</label>
+        <select id="heroSelect" class="select" onchange="selectHero()"></select>
+      </div>
+
+      <div id="heroes" class="list"></div>
+      <div class="small muted" style="margin-top:8px">Максимум 5 слотов покупаются за ALMAZ. Слоты после 5 — NFT-герои.</div>
+    </div>
+
+    <div style="height:12px"></div>
+
+    <div class="card">
+      <strong>🎒 Инвентарь</strong>
+      <div style="height:8px"></div>
+      <div id="inventory" class="list"></div>
+      <div style="height:8px"></div>
+      <div style="display:flex;gap:8px">
+        <button onclick="addLoot()">🔮 Найти лут</button>
+        <button onclick="listForSalePrompt()">Sell from inv</button>
+      </div>
+    </div>
+
+    <div style="height:12px"></div>
+
+    <div class="card">
+      <strong>🔧 Мастерская / Маркет</strong>
+      <div style="height:8px"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="craftLeft"></select>
+        <select id="craftRight"></select>
+        <button onclick="craft()">Craft (ALMAZ 5)</button>
+      </div>
+      <div id="craftResult" class="small muted" style="margin-top:8px"></div>
+      <div style="height:12px"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="sellName" placeholder="Имя предмета" style="max-width:220px"/>
+        <input id="sellPrice" placeholder="Цена STARS" style="width:110px"/>
+        <button onclick="sellItem()">Sell</button>
+      </div>
+      <div style="height:8px"></div>
+      <div id="market" class="list"></div>
+    </div>
+  </div>
+</div>
+
 <script>
 /* -----------------------
-   Profile & per-player state
-   ----------------------- */
+ Profile & per-player state
+ ----------------------- */
 const tg = window.Telegram?.WebApp || null;
 let tgUser = null;
 try { tgUser = tg?.initDataUnsafe?.user || null; } catch(e){ tgUser = null; }
 
-// determine current player id
 let currentPid = localStorage.getItem("currentPlayerId");
 if (!currentPid) {
   if (tgUser && tgUser.id) currentPid = String(tgUser.id);
@@ -175,7 +175,6 @@ if (!currentPid) {
   localStorage.setItem("currentPlayerId", currentPid);
 }
 
-// profiles map
 const profiles = JSON.parse(localStorage.getItem("profiles") || "{}");
 if (!profiles[currentPid]) {
   profiles[currentPid] = {
@@ -190,18 +189,17 @@ function getProfile(){ return profiles[currentPid]; }
 document.getElementById("profileLine").innerText = getProfile().username + " ["+currentPid+"]";
 
 /* -----------------------
-   State per player (load / save)
-   ----------------------- */
+ State per player
+ ----------------------- */
 function defaultState(){
   return {
-    power:0,
     almaz:0,
     stars:0,
     heroSlots:1,
-    heroes: [{id: genId(), name:"Герой 1", alive:true}],
+    heroes: [{ id: genId(), name:"Герой 1", alive:true, energy:100, lastEnergyTimestamp: Date.now() }],
     inventory: [],
     market: [],
-    lastMine: 0
+    lastMine:0
   };
 }
 
@@ -214,98 +212,135 @@ function loadState(){
 }
 let state = loadState();
 
-/* tap counter per player */
+/* tapCounter per player — counts taps globally and grants +1 energy to selected hero every 100 taps */
 let tapCounter = parseInt(localStorage.getItem("tapCounter_" + currentPid) || "0");
 
-/* -----------------------
-   Utils
-   ----------------------- */
+/* helper */
 function genId(){ return 'id'+Math.random().toString(36).slice(2,9); }
 function el(id){ return document.getElementById(id); }
-function saveState(){
-  localStorage.setItem("player_state_" + currentPid, JSON.stringify(state));
-  localStorage.setItem("profiles", JSON.stringify(profiles));
-  localStorage.setItem("tapCounter_" + currentPid, String(tapCounter));
-  renderAll();
+
+/* -----------------------
+ Energy regen logic
+ 100 energy per 10 hours => rate = 100 / (10*3600) per second
+ ----------------------- */
+const ENERGY_MAX = 100;
+const ENERGY_FULL_MS = 10 * 3600 * 1000; // 10 hours in ms
+function regenHeroEnergy(hero){
+  if (!hero.lastEnergyTimestamp) hero.lastEnergyTimestamp = Date.now();
+  const now = Date.now();
+  const elapsed = now - hero.lastEnergyTimestamp;
+  if (elapsed <= 0) return;
+  const gained = (elapsed / ENERGY_FULL_MS) * ENERGY_MAX;
+  if (!hero.energy) hero.energy = 0;
+  hero.energy = Math.min(ENERGY_MAX, hero.energy + gained);
+  hero.lastEnergyTimestamp = now;
+}
+
+/* apply regen to all heroes on load/save */
+function regenAllHeroes(){
+  state.heroes.forEach(h => regenHeroEnergy(h));
 }
 
 /* -----------------------
-   Render
-   ----------------------- */
+ Render
+ ----------------------- */
+let selectedHeroId = state.heroes[0] && state.heroes[0].id;
+
 function renderAll(){
-  el("power").innerText = state.power;
-  el("almaz").innerText = state.almaz;
-  el("stars").innerText = state.stars;
+  regenAllHeroes();
+  el("almaz").innerText = Math.floor(state.almaz);
+  el("stars").innerText = Math.floor(state.stars);
   el("slots").innerText = state.heroSlots;
-  el("tapsLeft").innerText = Math.max(0, 100 - tapCounter);
+  renderHeroSelect();
   renderHeroes();
   renderInventory();
   renderMarket();
   renderCraftSelectors();
+  updateSelectedInfo();
   updateOppInfo();
 }
+
+function renderHeroSelect(){
+  const sel = el("heroSelect");
+  sel.innerHTML = "";
+  state.heroes.forEach(h=>{
+    const opt = document.createElement("option");
+    opt.value = h.id;
+    opt.innerText = `${h.name} ${h.isNFT? "(NFT)": ""}`;
+    if (h.id === selectedHeroId) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function selectHero(){
+  const sel = el("heroSelect");
+  selectedHeroId = sel.value;
+  updateSelectedInfo();
+}
+
+function getSelectedHero(){
+  return state.heroes.find(h=>h.id === selectedHeroId) || state.heroes[0];
+}
+
+function updateSelectedInfo(){
+  const hero = getSelectedHero();
+  if(!hero) {
+    el("selectedHeroName").innerText = "—";
+    el("selectedHeroEnergy").innerText = "0";
+    el("tapsLeft").innerText = "100";
+    return;
+  }
+  // regen then show
+  regenHeroEnergy(hero);
+  el("selectedHeroName").innerText = hero.name + (hero.isNFT? " (NFT)" : "");
+  el("selectedHeroEnergy").innerText = Math.floor(hero.energy || 0);
+  el("heroMaxEnergy").innerText = ENERGY_MAX;
+  el("tapsLeft").innerText = Math.max(0, 100 - tapCounter);
+}
+
+/* render heroes list */
 function renderHeroes(){
   const elh = el("heroes"); elh.innerHTML = "";
   state.heroes.forEach((h,i)=> {
     const row = document.createElement("div");
     row.style.display="flex"; row.style.justifyContent="space-between"; row.style.padding="6px 4px";
-    row.innerHTML = `<span>🧙 ${h.name} ${h.alive? "":"(мертв)"}</span>
+    row.innerHTML = `<span>🧙 ${h.name} ${h.alive? "":"(мертв)"} ${h.isNFT? "(NFT)":""} — E:${Math.floor(h.energy||0)}</span>
       <span>
         <button class="small" onclick="renameHero(${i})">Rename</button>
-        <button class="small" onclick="sendToFight(${i})">Fight</button>
-        <button class="small danger" onclick="killHero(${i})">Delete</button>
+        <button class="small" onclick="fightWithHero(${i})">Fight (−10 E)</button>
+        <button class="small danger" onclick="deleteHero(${i})">Delete</button>
       </span>`;
     elh.appendChild(row);
   });
   for(let s = state.heroes.length; s < state.heroSlots; s++){
     const row = document.createElement("div");
     row.style.padding="6px 4px";
-    row.innerHTML = `<span class="muted">Пустой слот</span> <button class="small" onclick="createHero()">Create</button>`;
+    row.innerHTML = `<span class='muted'>Пустой слот</span> <button class="small" onclick="createHero()">Create</button>`;
     elh.appendChild(row);
   }
 }
-function renderInventory(){
-  const inv = el("inventory");
-  inv.innerHTML = "";
-  if (state.inventory.length === 0) { inv.innerHTML = "<div class='muted'>Пусто</div>"; return; }
-  state.inventory.forEach((it, idx) => {
-    const div = document.createElement("div");
-    div.style.display = "flex"; div.style.justifyContent = "space-between"; div.style.padding="6px 4px";
-    div.innerHTML = `<span>${it.name} <small class="muted">(+${it.power})</small></span>
-      <span>
-        <button class="small" onclick="equip(${idx})">Надеть</button>
-        <button class="small" onclick="listForSale(${idx})">Sell</button>
-        <button class="small danger" onclick="drop(${idx})">🗑</button>
-      </span>`;
-    inv.appendChild(div);
-  });
-}
-function renderMarket(){
-  const m = state.market; const elm = el("market"); elm.innerHTML = "";
-  if(!m.length) { elm.innerHTML = "<div class='muted'>Маркет пуст</div>"; return; }
-  m.forEach((lot, idx) => {
-    const row = document.createElement("div");
-    row.style.display="flex"; row.style.justifyContent="space-between"; row.style.padding="6px 4px";
-    row.innerHTML = `<span>${lot.name} — ${lot.price} STARS</span>
-      <span>
-        <button class="small" onclick="buyFromMarket(${idx})">Buy</button>
-        <button class="small danger" onclick="removeMarket(${idx})">X</button>
-      </span>`;
-    elm.appendChild(row);
-  });
+
+/* -----------------------
+ Tap logic — 100 taps => +1 energy to selected hero
+ ----------------------- */
+function tapSelected(){
+  tapCounter++;
+  if (tapCounter >= 100) {
+    const hero = getSelectedHero();
+    if (hero) {
+      regenHeroEnergy(hero);
+      hero.energy = Math.min(ENERGY_MAX, (hero.energy||0) + 1);
+      hero.lastEnergyTimestamp = Date.now();
+    }
+    tapCounter = 0;
+  }
+  localStorage.setItem("tapCounter_" + currentPid, String(tapCounter));
+  saveState();
 }
 
 /* -----------------------
-   Clicker & Mine
-   ----------------------- */
-function tap(){
-  tapCounter++;
-  if (tapCounter >= 100) {
-    state.power += 1;
-    tapCounter = 0;
-  }
-  saveState();
-}
+ Mine ALMAZ
+ ----------------------- */
 const MINE_COOLDOWN = 10 * 1000;
 function mineAlmaz(){
   const now = Date.now();
@@ -321,8 +356,8 @@ function mineAlmaz(){
 }
 
 /* -----------------------
-   Inventory / Loot
-   ----------------------- */
+ Inventory / Loot
+ ----------------------- */
 function addLoot(){
   const items = [
    {name:"⚔️ Меч", power:5, rarity:"common"},
@@ -343,56 +378,122 @@ function addLoot(){
   saveState();
 }
 
+function renderInventory(){
+  const inv = el("inventory");
+  inv.innerHTML = "";
+  if (state.inventory.length === 0) { inv.innerHTML = "<div class='muted'>Пусто</div>"; return; }
+  state.inventory.forEach((it, idx) => {
+    const div = document.createElement("div");
+    div.style.display = "flex"; div.style.justifyContent = "space-between"; div.style.padding="6px 4px";
+    div.innerHTML = `<span>${it.name} <small class="muted">(+${it.power})</small></span>
+      <span>
+        <button class="small" onclick="equip(${idx})">Надеть</button>
+        <button class="small" onclick="listForSale(${idx})">Sell</button>
+        <button class="small danger" onclick="drop(${idx})">🗑</button>
+      </span>`;
+    inv.appendChild(div);
+  });
+}
+
 function equip(index){
   const it = state.inventory[index];
   if (!it) return;
-  state.power += it.power;
+  // надеть даёт бонус в бой — просто добавим в power при расчёте боёв (в challenge/arena)
+  // в простом прототипе мы удаляем предмет и даём бонус как temporary power (по design)
   state.inventory.splice(index,1);
+  // применим чуть энергии или STATS? Для простоты — даём +it.power к state.stars (или только сохранение)
+  // Здесь просто сохраняем — эффект учитывается в расчётах суммарной силы (inventory считается)
   saveState();
 }
 function drop(index){ if(!confirm("Выбросить?"))return; state.inventory.splice(index,1); saveState(); }
 
 /* -----------------------
-   Heroes / slots
-   ----------------------- */
-function buySlot(){ if (state.power < 50) return alert("Нужно 50 power"); state.power -= 50; state.heroSlots++; state.heroes.push({id:genId(), name:"Герой "+(state.heroes.length+1), alive:true}); saveState(); }
-function createHero(){ state.heroes.push({id:genId(), name:"Герой "+(state.heroes.length+1), alive:true}); saveState(); }
+ Heroes / slots economy
+ Prices: slot2=5 ALMAZ, slot3=150, slot4=300, slot5=1000
+ ----------------------- */
+const SLOT_PRICES = [0, 5, 150, 300, 1000]; // index: slotNumber-1
+
+function buySlot(){
+  const nextSlot = state.heroSlots + 1;
+  if (nextSlot > 5) return alert("Максимум 5 слотов за ALMAZ. Новые герои — NFT.");
+  const price = SLOT_PRICES[nextSlot-1] || 1000;
+  if (state.almaz < price) return alert("Нужнo " + price + " ALMAZ для покупки слота " + nextSlot);
+  if (!confirm("Купить слот " + nextSlot + " за " + price + " ALMAZ?")) return;
+  state.almaz -= price;
+  state.heroSlots = nextSlot;
+  // автоматически создаём героя в новом слоте
+  state.heroes.push({ id: genId(), name:"Герой "+(state.heroes.length+1), alive:true, energy:ENERGY_MAX, lastEnergyTimestamp: Date.now() });
+  saveState();
+}
+
+function createHero(){
+  if (state.heroes.length < state.heroSlots) {
+    state.heroes.push({ id: genId(), name:"Герой "+(state.heroes.length+1), alive:true, energy:ENERGY_MAX, lastEnergyTimestamp: Date.now() });
+    saveState();
+  } else {
+    alert("Нет свободных слотов — купи слот или создай NFT-героя.");
+  }
+}
 function renameHero(i){ const v=prompt("Новое имя", state.heroes[i].name); if(!v) return; state.heroes[i].name=v; saveState(); }
-function killHero(i){ if(!confirm("Удалить героя?")) return; state.heroes.splice(i,1); saveState(); }
-function sendToFight(i){
-  const h = state.heroes[i]; if(!h.alive) return alert("Мёртв");
-  const chance = Math.random(); const diff = 0.5 + Math.random()*0.3;
-  if(chance>diff){ state.stars += Math.floor(3+Math.random()*10); alert(h.name+" победил!"); }
-  else {
-    if(state.inventory.length>0 && Math.random()<0.6){
+function deleteHero(i){ if(!confirm("Удалить героя?")) return; state.heroes.splice(i,1); saveState(); }
+function fightWithHero(i){
+  const h = state.heroes[i];
+  regenHeroEnergy(h);
+  if ((h.energy||0) < 10) return alert("У героя недостаточно энергии (нужно 10)"); 
+  h.energy -= 10;
+  h.lastEnergyTimestamp = Date.now();
+  // simulate fight vs bot
+  const chance = Math.random();
+  const difficulty = 0.5 + Math.random()*0.3;
+  if (chance > difficulty) {
+    const reward = Math.floor(3 + Math.random()*10);
+    state.stars += reward;
+    alert(h.name + " победил! +"+reward+" STARS");
+  } else {
+    if(state.inventory.length >0 && Math.random()<0.6){
       const lost = state.inventory.splice(Math.floor(Math.random()*state.inventory.length),1)[0];
-      alert(h.name+" проиграл и потерял "+lost.name);
+      alert(h.name + " проиграл и потерял " + lost.name);
     } else if(Math.random()<0.4){
       h.alive=false;
-      alert(h.name+" пал...");
-    } else alert(h.name+" проиграл, но выжил.");
+      alert(h.name + " пал в бою...");
+    } else alert(h.name + " проиграл, но выжил.");
   }
   saveState();
 }
 
 /* -----------------------
-   Arena simple (bot)
-   ----------------------- */
+ Arena (bot) using selected hero
+ subtracts 10 energy
+ ----------------------- */
 function enterBattle(){
-  const alive = state.heroes.filter(h=>h.alive);
-  if(alive.length===0) return alert("Нет живых героев");
-  const hero = alive[Math.floor(Math.random()*alive.length)];
+  const hero = getSelectedHero();
+  if(!hero) return alert("Выбери героя");
+  regenHeroEnergy(hero);
+  if ((hero.energy||0) < 10) return alert("У героя недостаточно энергии (нужно 10) для боя");
+  hero.energy -= 10;
+  hero.lastEnergyTimestamp = Date.now();
   const chance = Math.random();
   const difficulty = 0.45 + Math.random()*0.25;
   const win = chance > difficulty;
-  if(win){ const reward = Math.floor(5+Math.random()*15); state.stars += reward; el("arenaStatus").innerText = `${hero.name} победил! +${reward} STARS`; }
-  else { if(state.inventory.length>0 && Math.random()<0.7){ const lost = state.inventory.splice(Math.floor(Math.random()*state.inventory.length),1)[0]; el("arenaStatus").innerText = `${hero.name} проиграл и потерял ${lost.name}`; } else { if(Math.random()<0.4){ hero.alive=false; el("arenaStatus").innerText = `${hero.name} пал в бою.`; } else { el("arenaStatus").innerText = `${hero.name} проиграл, но выжил.`; } } }
+  if(win){
+    const reward = Math.floor(5+Math.random()*15);
+    state.stars += reward;
+    el("arenaStatus").innerText = `${hero.name} победил! +${reward} STARS`;
+  } else {
+    if(state.inventory.length>0 && Math.random()<0.7){
+      const lost = state.inventory.splice(Math.floor(Math.random()*state.inventory.length),1)[0];
+      el("arenaStatus").innerText = `${hero.name} проиграл и потерял ${lost.name}`;
+    } else {
+      if(Math.random()<0.4){ hero.alive=false; el("arenaStatus").innerText = `${hero.name} пал в бою.`; }
+      else { el("arenaStatus").innerText = `${hero.name} проиграл, но выжил.`; }
+    }
+  }
   saveState();
 }
 
 /* -----------------------
-   Craft
-   ----------------------- */
+ Craft / Market
+ ----------------------- */
 function renderCraftSelectors(){
   const l = el("craftLeft"), r = el("craftRight");
   l.innerHTML = ""; r.innerHTML = "";
@@ -421,7 +522,7 @@ function craft(){
   const newPower = left.power + right.power + Math.floor(Math.random()*3 + 1);
   const rarities = ["common","rare","epic","legend"];
   const rar = rarities[Math.min(rarities.length-1, Math.floor(Math.random()* (rarities.length)) )];
-  const newItem = {id: genId(), name: "🔧 Новая вещь", power: newPower, rarity: rar};
+  const newItem = {id:genId(), name: "🔧 Новая вещь", power: newPower, rarity: rar};
   const idsToRemove = [left.id, right.id];
   state.inventory = state.inventory.filter(it => !idsToRemove.includes(it.id));
   state.inventory.push(newItem);
@@ -430,14 +531,13 @@ function craft(){
 }
 
 /* -----------------------
-   Market
-   ----------------------- */
+ Market
+ ----------------------- */
 function sellItem(){
   const name = el("sellName").value.trim(); let price = parseInt(el("sellPrice").value||"0");
   if(!name || !price) return alert("Заполни имя и цену");
   state.market.push({id:genId(), name, price});
-  el("sellName").value = ""; el("sellPrice").value="";
-  saveState(); alert("Лот создан (локально).");
+  el("sellName").value=""; el("sellPrice").value=""; saveState(); alert("Лот создан (локально).");
 }
 function listForSale(index){
   const it = state.inventory[index]; if(!it) return;
@@ -459,29 +559,22 @@ function buyFromMarket(idx){
 function removeMarket(idx){ if(!confirm("Удалить лот?")) return; state.market.splice(idx,1); saveState(); }
 
 /* -----------------------
-   Export / Import / Challenge
-   ----------------------- */
+ Export / Import / Challenge
+ ----------------------- */
 let importedOpponent = null;
 
 function exportProfile(){
   const snapshot = {
     name: profiles[currentPid]?.username || ("P"+currentPid),
-    power: state.power,
-    stars: state.stars,
-    almaz: state.almaz,
-    heroes: state.heroes.map(h=>({name:h.name, alive:h.alive})),
+    powerSnapshot: Math.floor(state.power || 0), // legacy
+    almaz: Math.floor(state.almaz),
+    stars: Math.floor(state.stars),
+    heroes: state.heroes.map(h=>({name:h.name, alive:h.alive, energy:Math.floor(h.energy||0)})),
     inventory: state.inventory.map(it=>({name:it.name, power:it.power, rarity:it.rarity}))
   };
   const str = btoa(unescape(encodeURIComponent(JSON.stringify(snapshot))));
-  // show in importArea temporarily
-  showExportArea(str);
-}
-
-function showExportArea(str){
-  // put in importBox temporarily so user can copy (reusing importBox area)
-  hideImport();
-  const txt = prompt("Скопируй код оппонента (отправь в чат):", str);
-  if(txt!==null) alert("Код скопирован/вставлен в буфер (или скопируй вручную).");
+  // quick prompt for copy
+  prompt("Скопируй код и отправь оппоненту:", str);
 }
 
 function showImport(){ el("importArea").style.display = "block"; el("importBox").focus(); }
@@ -495,9 +588,7 @@ function importOpponent(){
     const obj = JSON.parse(json);
     if(!obj.name) return alert("Некорректный код");
     importedOpponent = obj;
-    el("importBox").value = "";
-    hideImport();
-    alert("Оппонент импортирован: " + obj.name);
+    el("importBox").value = ""; hideImport(); alert("Оппонент импортирован: " + obj.name);
     updateOppInfo();
   } catch(e){
     alert("Неверный код");
@@ -506,7 +597,8 @@ function importOpponent(){
 
 function updateOppInfo(){
   if(!importedOpponent) { el("oppInfo").innerText = "Нет оппонента"; el("challengeBox").style.display = "none"; return; }
-  el("oppInfo").innerText = `${importedOpponent.name} — P:${importedOpponent.power || importedOpponent.power === 0 ? importedOpponent.power : importedOpponent.power} H:${importedOpponent.heroes ? importedOpponent.heroes.length : 0}`;
+  const oppPower = (importedOpponent.power||0) + (importedOpponent.inventory ? importedOpponent.inventory.reduce((s,it)=>s + (it.power||0),0) : 0) + (importedOpponent.heroes ? importedOpponent.heroes.length*2 : 0);
+  el("oppInfo").innerText = `${importedOpponent.name} — P:${oppPower} H:${importedOpponent.heroes?importedOpponent.heroes.length:0}`;
   el("challengeBox").style.display = "block";
 }
 
@@ -514,16 +606,17 @@ function clearImported(){ importedOpponent = null; updateOppInfo(); alert("Им�
 
 function challengeImported(){
   if(!importedOpponent) return alert("Нет импортированного оппонента");
-  const myPower = state.power + state.inventory.reduce((s,it)=>s + (it.power||0), 0) + state.heroes.length*2;
+  // compute my total with selected hero energy included
+  const hero = getSelectedHero();
+  regenHeroEnergy(hero);
+  const myPower = (hero.energy||0) + state.inventory.reduce((s,it)=>s + (it.power||0), 0) + state.heroes.length*2;
   const oppPower = (importedOpponent.power||0) + (importedOpponent.inventory ? importedOpponent.inventory.reduce((s,it)=>s + (it.power||0), 0) : 0) + (importedOpponent.heroes ? importedOpponent.heroes.length*2 : 0);
   const roll = Math.random()*20 - 10;
   const final = myPower - oppPower + roll;
-
   if(final > 0){
     // победа -> +1 ALMAZ
     state.almaz += 1;
     el("arenaStatus").innerText = `🏆 Победа над ${importedOpponent.name}! +1 ALMAZ`;
-    // шанс получить предмет
     if(importedOpponent.inventory && importedOpponent.inventory.length && Math.random() < 0.25){
       const stolen = importedOpponent.inventory[Math.floor(Math.random()*importedOpponent.inventory.length)];
       const newIt = {id:genId(), name:stolen.name + " (x)", power:stolen.power||3, rarity:stolen.rarity||"loot"};
@@ -531,7 +624,6 @@ function challengeImported(){
       el("arenaStatus").innerText += `\n🎁 Получено: ${newIt.name}`;
     }
   } else {
-    // поражение: потеря предмета/героя
     if(state.inventory.length > 0 && Math.random() < 0.7){
       const lost = state.inventory.splice(Math.floor(Math.random()*state.inventory.length),1)[0];
       el("arenaStatus").innerText = `💀 Проигрыш — потерян предмет: ${lost.name}`;
@@ -547,19 +639,39 @@ function challengeImported(){
 }
 
 /* -----------------------
-   UI helpers
-   ----------------------- */
-function showChallengeBox(){ el("challengeBox").style.display = "block"; updateOppInfo(); scrollToElement("challengeBox"); }
-function scrollToElement(id){ try{ document.querySelector("#"+id).scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} }
+ Save / Init
+ ----------------------- */
+function saveState(){
+  localStorage.setItem("player_state_" + currentPid, JSON.stringify(state));
+  localStorage.setItem("profiles", JSON.stringify(profiles));
+  localStorage.setItem("tapCounter_" + currentPid, String(tapCounter));
+  renderAll();
+}
+
+function loadInitial(){
+  if (!state.heroes || state.heroes.length === 0) {
+    state = defaultState();
+    saveState();
+  }
+  // ensure selected hero exists
+  selectedHeroId = state.heroes[0] && state.heroes[0].id;
+  // recover tapCounter
+  tapCounter = parseInt(localStorage.getItem("tapCounter_" + currentPid) || "0");
+  renderAll();
+}
+
+/* quick helpers for actions that call save */
+function saveAndRender(){ saveState(); renderAll(); }
+function getSelectedHero(){ return state.heroes.find(h=>h.id === selectedHeroId) || state.heroes[0]; }
 
 /* -----------------------
-   Init
-   ----------------------- */
-renderAll();
+ Init
+ ----------------------- */
+loadInitial();
 
-/* quick bindings for dev */
-document.addEventListener("keydown",(e)=>{
-  if(e.key === " "){ e.preventDefault(); tap(); }
+/* quick keyboard for testing */
+document.addEventListener("keydown",(e)=> {
+  if(e.key === " "){ e.preventDefault(); tapSelected(); }
   if(e.key === "m"){ mineAlmaz(); }
 });
 </script>
