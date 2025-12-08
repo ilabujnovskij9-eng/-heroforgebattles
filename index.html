@@ -63,3 +63,109 @@ index.html
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Hero Forge Battles</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px;
+      margin: 5px;
+      background: gold;
+      border: none;
+      border-radius: 12px;
+    }
+    .box {
+      border: 1px solid #444;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>⚔️ Hero Forge Battles</h1>
+
+<div class="box">
+  <p>Сила героя: <b id="power">0</b></p>
+  <button onclick="tap()">TAP ⚡</button>
+</div>
+
+<div class="box">
+  <h2>🎒 Инвентарь</h2>
+  <div id="inventory"></div>
+  <button onclick="addLoot()">🔮 Найти лут</button>
+</div>
+
+<script>
+  let power = parseInt(localStorage.getItem("hero_power") || "0");
+  let inventory = JSON.parse(localStorage.getItem("hero_inventory") || "[]");
+
+  const powerEl = document.getElementById("power");
+  const invEl = document.getElementById("inventory");
+
+  function renderInventory() {
+    if (inventory.length === 0) {
+      invEl.innerHTML = "<p>Пусто</p>";
+      return;
+    }
+
+    invEl.innerHTML = "";
+    inventory.forEach((item, index) => {
+      invEl.innerHTML += `
+        <div>
+          ${item}
+          <button onclick="equip(${index})">Надеть</button>
+          <button onclick="drop(${index})">🗑</button>
+        </div>
+      `;
+    });
+  }
+
+  function tap() {
+    power++;
+    save();
+  }
+
+  function addLoot() {
+    const items = ["⚔️ Меч", "🛡 Щит", "💍 Кольцо", "🧪 Зелье", "🪓 Топор"];
+    const item = items[Math.floor(Math.random() * items.length)];
+    inventory.push(item);
+    save();
+  }
+
+  function equip(index) {
+    power += 5;
+    inventory.splice(index, 1);
+    save();
+  }
+
+  function drop(index) {
+    inventory.splice(index, 1);
+    save();
+  }
+
+  function save() {
+    powerEl.innerText = power;
+    localStorage.setItem("hero_power", power);
+    localStorage.setItem("hero_inventory", JSON.stringify(inventory));
+    renderInventory();
+  }
+
+  renderInventory();
+  powerEl.innerText = power;
+</script>
+
+</body>
+</html>
