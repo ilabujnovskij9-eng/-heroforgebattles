@@ -18,3 +18,48 @@ index.html
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Hero Forge Battles</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      font-size: 24px;
+      padding: 20px;
+      margin-top: 20px;
+      background: gold;
+      border: none;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚔️ Hero Forge Battles</h1>
+  <p>Сила героя: <span id="power">0</span></p>
+  <button onclick="tap()">TAP ⚡</button>
+
+  <script>
+    let power = 0;
+    const powerEl = document.getElementById("power");
+
+    function tap() {
+      power++;
+      powerEl.innerText = power;
+      localStorage.setItem("hero_power", power);
+    }
+
+    // Загрузка при входе
+    power = parseInt(localStorage.getItem("hero_power") || "0");
+    powerEl.innerText = power;
+  </script>
+</body>
+</html>
