@@ -169,3 +169,77 @@ index.html
 
 </body>
 </html>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Hero Forge Battles</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px;
+      margin: 5px;
+      background: gold;
+      border: none;
+      border-radius: 12px;
+    }
+    .box {
+      border: 1px solid #444;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>⚔️ Hero Forge Battles</h1>
+
+<div class="box">
+  <h2>🧙 Герои</h2>
+
+  <div id="heroes"></div>
+
+  <p>Слоты: <b id="slots">1</b></p>
+  <button onclick="buySlot()">Купить слот героя (-50 силы)</button>
+</div>
+
+<div class="box">
+  <p>Сила героя: <b id="power">0</b></p>
+  <button onclick="tap()">TAP ⚡</button>
+</div>
+
+<div class="box">
+  <h2>🎒 Инвентарь</h2>
+  <div id="inventory"></div>
+  <button onclick="addLoot()">🔮 Найти лут</button>
+</div>
+
+<script>
+  let power = parseInt(localStorage.getItem("hero_power") || "0");
+  let inventory = JSON.parse(localStorage.getItem("hero_inventory") || "[]");
+  let heroSlots = parseInt(localStorage.getItem("hero_slots") || "1");
+  let heroes = JSON.parse(localStorage.getItem("heroes") || "[{name:'Герой 1'}]");
+
+  const powerEl = document.getElementById("power");
+  const invEl = document.getElementById("inventory");
+  const heroesEl = document.getElementById("heroes");
+  const slotsEl = document.getElementById("slots");
+
+  function renderHeroes() {
+    heroesEl.innerHTML = "";
+    heroes.forEach((h, i) => {
+      heroesEl.innerHTML += `<div>🧙 ${h.name}</div>`;
+    });
+    slotsEl.innerText = heroSlots;
+  }
+
+  function tap
