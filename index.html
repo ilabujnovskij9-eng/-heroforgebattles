@@ -1,141 +1,71 @@
+Il Bun, [09.12.2025 02:13]
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>HEROFORGE BATTLES</title>
-
+<title>HEROFORGE BATTLES — 1.5B ALMAZ</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
-body{
-  margin:0;
-  background:linear-gradient(180deg,#060014,#1a002e);
-  color:#fff;
-  font-family:'Orbitron',sans-serif;
-  overflow:hidden;
-  height:100vh;
-}
-#g{
-  height:100vh;
-  display:flex;
-  flex-direction:column;
-}
-header{
-  padding:18px;
-  text-align:center;
-  background:linear-gradient(180deg,#2a0077,#110033);
-  box-shadow:0 4px 30px #ff00aa88;
-}
+body{margin:0;background:linear-gradient(180deg,#060014,#1a002e);color:#fff;font-family:'Orbitron',sans-serif;overflow:hidden;height:100vh;}
+#g{height:100vh;display:flex;flex-direction:column;}
+header{padding:18px;text-align:center;background:linear-gradient(180deg,#2a0077,#110033);box-shadow:0 4px 30px #ff00aa88;}
 #almaz{font-size:38px;color:#00ffff;text-shadow:0 0 25px #0ff;}
-#level{font-size:18px;color:#ffcc00}
-main{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:15px;
-  overflow-y:auto;
-}
-.boss{
-  width:240px;
-  height:240px;
-  background:#220000;
-  border-radius:50%;
-  border:8px solid #ff0000;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:28px;
-  text-align:center;
-}
-
-.panel{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  display:flex;
-  justify-content:space-around;
-  background:#000;
-  padding:10px;
-  border-top:4px solid #ff00ff;
-}
-.tab{
-  padding:12px 16px;
-  background:#330044;
-  border-radius:15px;
-  cursor:pointer;
-}
-
-/* Inventory */
-.item{
-  background:#220022;
-  padding:10px;
-  border-radius:12px;
-  margin:5px;
-  text-align:center;
-}
-.buy{
-  margin-top:6px;
-  padding:6px 12px;
-  border:none;
-  border-radius:10px;
-  background:#00ffff;
-  font-weight:900;
-  cursor:pointer;
-}
-
-/* Log */
-#log{
-  position:fixed;
-  top:10px;
-  right:10px;
-  width:300px;
-  max-height:85vh;
-  overflow-y:auto;
-  background:#000000ee;
-  padding:10px;
-  border-radius:18px;
-  border:2px solid #ff00ff;
-  display:none;
-  font-size:12px;
-}
+#level{font-size:18px;color:#ffcc00;}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;overflow-y:auto;padding-bottom:80px;}
+.boss{width:260px;height:260px;background:#220000;border-radius:50%;border:10px solid #ff0000;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:32px;text-align:center;transition:0.3s;box-shadow:0 0 40px #f00;}
+.boss:active{transform:scale(0.92);box-shadow:0 0 70px #ff0066;}
+.panel{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#000;padding:12px;border-top:4px solid #ff00ff;z-index:10;}
+.tab{padding:14px 18px;background:#330044;border-radius:18px;cursor:pointer;transition:0.3s;font-size:15px;}
+.tab.active{background:#00ffff;color:#000;font-weight:900;}
+.item{background:#220022;padding:12px;border-radius:12px;margin:6px;text-align:center;border:1px solid #555;}
+.buy{margin-top:8px;padding:8px 16px;border:none;border-radius:12px;background:#00ffff;color:#000;font-weight:900;cursor:pointer;}
+#log{position:fixed;top:10px;right:10px;width:340px;max-height:80vh;overflow-y:auto;background:#000000ee;padding:15px;border-radius:20px;border:2px solid #ff00ff;display:none;z-index:100;font-size:13px;}
+.rain{position:fixed;pointer-events:none;font-size:40px;animation:fall 2s linear;}
+@keyframes fall{from{transform:translateY(-100vh) rotate(0)}to{transform:translateY(120vh) rotate(360deg)}}
+.leaderboard{background:#111;padding:15px;border-radius:15px;max-height:70vh;overflow-y:auto;width:90%;margin:10px;}
+.lb-item{padding:8px;background:#222;margin:4px 0;border-radius:8px;display:flex;justify-content:space-between;}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
 </head>
 
 <body>
 <div id="g">
   <header>
-    <div style="font-size:28px;">HEROFORGE BATTLES</div>
+    <div style="font-size:30px;margin-bottom:6px;">HEROFORGE BATTLES</div>
     <div id="almaz">0</div>
-    <div id="level">Герой сила 0 • Энергия 100/100</div>
+    <div id="level">Сила 0 • Энергия 100/100 • Ур.1</div>
+    <div style="font-size:15px;color:#ffaa00;">Глобальный пул: <span id="pool">1 500 000 000</span> ALMAZ</div>
   </header>
 
   <main id="main"></main>
 
   <div class="panel">
-    <div class="tab" onclick="showRaid()">Бой</div>
-    <div class="tab" onclick="showHeroes()">Герои</div>
-    <div class="tab" onclick="showInventory()">Инвентарь</div>
-    <div class="tab" onclick="showLog()">Лог</div>
+    <div class="tab active" onclick="showTab('raid')">Бой</div>
+    <div class="tab" onclick="showTab('hero')">Герой</div>
+    <div class="tab" onclick="showTab('inventory')">Лут</div>
+    <div class="tab" onclick="showTab('pvp')">PvP</div>
+    <div class="tab" onclick="showTab('shop')">Shop</div>
+    <div class="tab" onclick="showTab('leaderboard')">ТОП-100</div>
+    <div class="tab" onclick="showTab('log')">Лог</div>
   </div>
 
   <div id="log"></div>
 </div>
 
 <script>
-// FIREBASE
+Telegram.WebApp.ready(); Telegram.WebApp.expand();
 const firebaseConfig = {
   apiKey: "AIzaSyAFMWYm1YBn5F5mSMPk_g7eg1ehDALRVdc",
   authDomain: "almaz-wars.firebaseapp.com",
-  databaseURL: "https://almaz-wars-default-rtdb.firebaseio.com",
+
+Il Bun, [09.12.2025 02:13]
+databaseURL: "https://almaz-wars-default-rtdb.firebaseio.com",
   projectId: "almaz-wars",
   storageBucket: "almaz-wars.firebasestorage.app",
   messagingSenderId: "908440231424",
@@ -143,150 +73,264 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-firebase.auth().signInAnonymously().then(u=>{
-  PLAYER_ID = u.user.uid;
-  load();
+
+const tonConnectUI = new TONCONNECT_UI.TonConnectUI({
+  manifestUrl: 'https://raw.githubusercontent.com/ton-connect/manifests/master/tonconnect-manifest.json'
 });
 
-// STATE
-let PLAYER_ID="";
-let clicks=0;
-let boss={hp:100};
-let state={
-  name:"Игрок",
-  almaz:0,
-  power:0,
-  energy:100,
-  maxEnergy:100,
-  slots:1,
-  inventory:[],
-  lastRegen:Date.now()
-};
+let PLAYER_ID = "";
+let state = {almaz:0,power:0,level:1,energy:100,maxEnergy:100,inventory:[],daily:"",boost:1,wallet:null,refCode:""};
+let global = {remaining:1500000000,lastHalving:Date.now()};
+let boss = {hp:150,maxHp:150};
+let clicks = 0;
+let opponent = null;
 
-// LOAD / SAVE
-function load(){
-  db.ref("players/"+PLAYER_ID).once("value").then(s=>{
-    if(s.exists()) state=s.val();
-    regenEnergy();
+firebase.auth().signInAnonymously().then(u => {
+  PLAYER_ID = u.user.uid;
+  const params = new URLSearchParams(location.search);
+  if(params.has('ref') && params.get('ref') !== PLAYER_ID){
+    db.ref("players/"+params.get('ref')).transaction(s=>{
+      if(s) s.almaz += 200;
+      return s;
+    });
+    log("Рефералка +200 ALMAZ!");
+  }
+  state.refCode = PLAYER_ID.slice(-8);
+  loadData();
+});
+
+function loadData(){
+  db.ref("global").on("value", s => { global = s.val() || global; updatePool(); });
+  db.ref("players/"+PLAYER_ID).on("value", s => { if(s.val()) state = {...state,...s.val()}; updateUI(); });
+  setInterval(regenEnergy, 10000);
+  setInterval(checkHalving, 3600000);
+  setInterval(save, 30000);
+  showTab('raid');
+}
+
+function save(){ db.ref("players/"+PLAYER_ID).set(state); }
+function saveGlobal(){ db.ref("global").set(global); }
+
+function updateUI(){
+  document.getElementById("almaz").textContent = state.almaz.toLocaleString() + " ALMAZ";
+  document.getElementById("level").textContent = Сила \( {state.power} • Ур. \){state.level} • Энергия \( {state.energy}/ \){state.maxEnergy};
+}
+function updatePool(){ document.getElementById("pool").textContent = global.remaining.toLocaleString(); }
+
+function regenEnergy(){
+  if(state.energy < state.maxEnergy){
+    state.energy += 2;
+    state.energy = Math.min(state.maxEnergy, state.energy);
     updateUI();
-    showRaid();
+  }
+}
+
+function checkHalving(){
+  if(Date.now() - global.lastHalving > 604800000){ // 7 дней
+    global.remaining = Math.floor(global.remaining * 0.5);
+    global.lastHalving = Date.now();
+    log("HALVING! Пул уменьшен вдвое!");
+    saveGlobal();
+  }
+}
+
+function log(t){
+  const l = document.getElementById("log");
+  l.innerHTML = <div>\( {new Date().toLocaleTimeString().slice(0,5)} \){t}</div> + l.innerHTML;
+  l.style.display = "block";
+  setTimeout(()=>l.style.display = "none", 10000);
+}
+
+let currentTab = 'raid';
+function showTab(tab){
+  currentTab = tab;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelector([onclick="showTab('${tab}')"]).classList.add("active");
+  const m = document.getElementById("main");
+  if(tab === 'raid') m.innerHTML = 
+    <div class="boss" onclick="tapBoss()">${boss.hp > 0 ? 'Босс<br>HP: ' + boss.hp : 'ТАПАЙ ДЛЯ БОССА'}</div>
+    <button onclick="daily()">Ежедневка</button>
+    <button onclick="connectTON()">TON Кошелёк</button>
+    <button onclick="withdraw()">Вывести ALMAZ</button>
+  ;
+  if(tab === 'hero') m.innerHTML = 
+    <h2>Герой</h2>
+    <p>Слоты: ${state.inventory.length}</p>
+    <button onclick="fuseLoot()">Слить лут</button>
+  ;
+  if(tab === 'inventory') m.innerHTML = state.inventory.map(i=><div class="item">${i}</div>).join('') + '<button onclick="findLoot()">Найти лут</button>';
+  if(tab === 'pvp') m.innerHTML = opponent ? <h2>\( {opponent.name}</h2><p>Сила: \){opponent.power}</p><button onclick="pvpAttack()">Атака</button> : '<button onclick="importOpp()">Импорт</button><button onclick="shareSnap()">Мой снапшот</button>';
+  if(tab === 'shop') m.innerHTML = 
+    <h2>Stars Магазин</h2>
+    <button onclick="buyStars(100,'boost')">x2 Буст — 100 Stars</button>
+    <button onclick="buyStars(500,'nft')">NFT Дроп — 500 Stars</button>
+  ;
+  if(tab === 'leaderboard') m.innerHTML = '<h2>ТОП-100</h2><div id="lb"></div>'; showLeaderboard();
+}
+
+Il Bun, [09.12.2025 02:13]
+function tapBoss(){
+  if(state.energy < 5) return log("Нет энергии!");
+  clicks++;
+  if(clicks >= 50 + state.level*10){
+    state.power++;
+    clicks = 0;
+    log("+1 сила");
+  }
+  state.energy -= 5;
+  boss.hp -= state.power * state.boost;
+  Telegram.WebApp.HapticFeedback.impactOccurred('heavy');
+  if(boss.hp <= 0){
+    const reward = 5 + state.level * 3;
+    const real = Math.min(reward, global.remaining);
+    global.remaining -= real;
+    state.almaz += real;
+    log(+${real} ALMAZ);
+    if(Math.random() < 0.05) dropNFT();
+    boss.hp = 150 + state.power * 5;
+    levelUp();
+    saveGlobal();
+  }
+  save(); updateUI();
+  showTab(currentTab);
+}
+
+function levelUp(){
+  const need = state.level * 500;
+  if(state.almaz >= need){
+    state.almaz -= need;
+    state.level++;
+    state.maxEnergy += 20;
+    state.energy = state.maxEnergy;
+    log(Уровень ${state.level}! +20 энергии);
+    save();
+  }
+}
+
+function dropNFT(){
+  const loot = ["Меч","Щит","Кольцо","Амулет"];
+  const item = loot[Math.floor(Math.random()*loot.length)];
+  state.inventory.push(item);
+  log(NFT дроп: ${item});
+  save();
+}
+
+function daily(){
+  const d = new Date().toISOString().slice(0,10);
+  if(state.daily === d) return log("Уже забрал");
+  const reward = 100 + state.level * 10;
+  const real = Math.min(reward, global.remaining);
+  global.remaining -= real;
+  state.almaz += real;
+  state.daily = d;
+  log(+${real} ALMAZ от ежедневки);
+  save(); saveGlobal();
+}
+
+async function connectTON(){
+  await tonConnectUI.connectWallet();
+  state.wallet = tonConnectUI.account.address;
+  log("TON подключён!");
+  save();
+}
+
+async function withdraw(){
+  if(state.almaz < 1000) return log("Минимум 1000 ALMAZ");
+  if(!state.wallet) return log("Подключи TON");
+  state.almaz -= 1000;
+  log("Вывод 1000 ALMAZ в TON...");
+  save();
+}
+
+function shareSnap(){
+  const snap = btoa(JSON.stringify({name:state.name, power:state.power, almaz:state.almaz}));
+  navigator.clipboard.writeText(snap);
+  log("Снапшот скопирован!");
+}
+
+function importOpp(){
+  const txt = prompt("Вставь снапшот противника:");
+  if(txt) {
+    try{
+      opponent = JSON.parse(atob(txt));
+      log(Противник загружен: ${opponent.name});
+      showTab('pvp');
+    }catch(e){ log("Ошибка снапшота"); }
+  }
+}
+
+function pvpAttack(){
+  if(!opponent) return;
+  const myPower = state.power + Math.random()*state.level*5;
+  const oppPower = opponent.power + Math.random()*10;
+  if(myPower > oppPower){
+    const steal = Math.floor(opponent.almaz * 0.08);
+    state.almaz += steal;
+    log(PvP победа! +${steal} ALMAZ);
+  } else {
+    const lose = Math.floor(state.almaz * 0.05);
+    state.almaz -= lose;
+    log(PvP поражение -${lose} ALMAZ);
+  }
+  opponent = null;
+  save();
+  showTab('raid');
+}
+
+async function showLeaderboard(){
+  const snap = await db.ref("players").orderByChild("almaz").limitToLast(100).once("value");
+  let lb = '';
+  snap.forEach(child=>{
+    const p = child.val();
+    lb += <div class="lb-item"><span>\( {p.name}</span><span> \){p.almaz} ALMAZ</span></div>;
+  });
+  document.getElementById("lb").innerHTML = lb;
+}
+
+function buyStars(amount, item){
+  Telegram.WebApp.openInvoice({
+    title: 'Покупка в HEROFORGE',
+    description: item,
+    payload: item,
+    provider_token: '', // for Stars
+    currency: 'XTR',
+    prices: [{label: item, amount: amount*100}]
   });
 }
-
-function save(){
-  if(!PLAYER_ID) return;
-  state.lastRegen=Date.now();
-  db.ref("players/"+PLAYER_ID).set(state);
-}
-
-// ENERGY REGEN
-function regenEnergy(){
-  let now=Date.now();
-  let passed=now - (state.lastRegen||now);
-  let regen = Math.floor(passed / (1000*60*6)); // 100 энергии за 10 часов
-  if(regen>0){
-    state.energy = Math.min(state.maxEnergy, state.energy+regen);
-    state.lastRegen = now;
+Telegram.WebApp.onEvent('invoiceClosed', e=>{
+  if(e.status === 'paid'){
+    if(e.payload === 'boost') state.boost = 2;
+    log("Покупка за Stars успешна!");
+    save();
   }
-}
-
-// UI
-function updateUI(){
-  document.getElementById("almaz").innerText=state.almaz+" 💎";
-  document.getElementById("level").innerText=
-   `Сила ${state.power} • Энергия ${state.energy}/${state.maxEnergy}`;
-}
-
-// LOG
-function log(t){
-  const l=document.getElementById("log");
-  l.style.display="block";
-  l.innerHTML=`<div>⚔ ${t}</div>`+l.innerHTML;
-}
-
-// SCREENS
-const main=document.getElementById("main");
-
-function showRaid(){
-  main.innerHTML=`
-    <div class="boss" onclick="tapBoss()">Дуэль</div>
-    <div>HP босса: ${boss.hp}</div>
-    <div>Клики: ${clicks}/100</div>
-  `;
-}
-
-function showHeroes(){
-  let price=[0,5,150,300,9999];
-  let html=`<h3>Слоты героев: ${state.slots}/5</h3>`;
-  if(state.slots<5){
-    html+=`<button class="buy" onclick="buySlot()">Купить слот (${price[state.slots]} 💎)</button>`;
-  }
-  main.innerHTML=html;
-}
-
-function showInventory(){
-  const items=["Меч","Топор","Лук","Копьё","Боевой посох","Зелье HP","Зелье MP"];
-  let html="<h3>Инвентарь</h3>";
-  state.inventory.forEach(i=>html+=`<div class="item">⚔ ${i}</div>`);
-  html+=`<button class="buy" onclick="findLoot()">Найти лут</button>`;
-  main.innerHTML=html;
-}
-
-function showLog(){
-  document.getElementById("log").style.display="block";
-}
-
-// MECHANICS
-function tapBoss(){
-  clicks++;
-  if(clicks>=100){
-    state.power++;
-    clicks=0;
-    log("+1 сила героя");
-  }
-
-  if(state.energy<10){ log("Нет энергии"); return;}
-
-  boss.hp-=5+state.power;
-  state.energy-=10;
-
-  if(boss.hp<=0){
-    state.almaz++;
-    log("Победа! +1 💎");
-    boss.hp=100;
-  }
-  updateUI();
-  showRaid();
-  save();
-}
-
-function buySlot(){
-  let costs=[0,5,150,300,9999];
-  let cost=costs[state.slots];
-  if(state.almaz<cost){ log("Не хватает алмазов"); return;}
-  state.almaz-=cost;
-  state.slots++;
-  log("Открыт слот героя");
-  save();
-  updateUI();
-  showHeroes();
-}
+});
 
 function findLoot(){
-  const loot=["Меч","Топор","Лук","Копьё","Боевой посох","Зелье HP","Зелье MP"];
-  let item=loot[Math.floor(Math.random()*loot.length)];
-  state.inventory.push(item);
-  log(`Лут найден: ${item}`);
-  save();
-  showInventory();
+  if(Math.random() < 0.2){
+    const loot = ["Меч","Щит","Кольцо","Амулет"];
+    const item = loot[Math.floor(Math.random()*loot.length)];
+    state.inventory.push(item);
+    log(Найден ${item});
+    save();
+  } else {
+    log("Лут не найден");
+  }
 }
 
-// AUTOSAVE
-setInterval(()=>{
-  regenEnergy();
-  updateUI();
+Il Bun, [09.12.2025 02:13]
+function fuseLoot(){
+  if(state.inventory.length < 2) return log("Нужно 2 предмета");
+  const item1 = state.inventory.pop();
+  const item2 = state.inventory.pop();
+  const fused = \( {item1} + \){item2} = Легендарный артефакт;
+  state.inventory.push(fused);
+  state.power += 5;
+  log(Слит: ${fused} +5 сила);
   save();
-},10000);
+}
+
+// === ЗАПУСК ===
+log("HEROFORGE BATTLES запущен • 1.5B ALMAZ в пуле!");
 </script>
 </body>
 </html>
